@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nueve Noches">
+<title>Nueve Noches · Novenario</title>
+<style>
+:root{
+  --bg:#0f1420; --panel:#171e2e; --panel2:#1d2639; --line:#2a3550;
+  --text:#f3ecdf; --muted:#a9a294; --gold:#e7b866; --gold-d:#3a2f1a;
+  --blue:#9cc0ff; --blue-d:#1c2a45; --all:#e9dcc3; --danger:#ff8a80;
+  --scale:1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+body.light{
+  --bg:#faf6ee; --panel:#ffffff; --panel2:#f3ede1; --line:#e2d8c4;
+  --text:#231d14; --muted:#6f6656; --gold:#9a6a12; --gold-d:#f6e8c9;
+  --blue:#1f56b8; --blue-d:#e3ecfb; --all:#3b3122; --danger:#c62828;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:var(--sans);font-size:calc(17px * var(--scale));line-height:1.45;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.15em;letter-spacing:.02em;background:none;border:0;padding:4px 0}
+.brand svg{width:18px;height:26px}
+.top-actions{display:flex;gap:8px}
+.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:999px;min-width:44px;height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.9em}
+.icon-btn svg{width:20px;height:20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+h1{font-size:2.1em;line-height:1.15}
+h2{font-size:1.45em;line-height:1.2;margin-bottom:6px}
+h3{font-size:1.1em}
+p{margin:.4em 0}
+.muted{color:var(--muted)}
+.small{font-size:.88em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);font-weight:600;padding:12px 16px;margin:10px 0;text-align:center}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.primary{background:var(--gold);color:#1b1408;border-color:var(--gold)}
+body.light .btn.primary{color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--danger);background:transparent}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{flex:1}
+.hero{text-align:center;padding:30px 0 10px}
+.hero .candle{width:64px;height:96px;margin:0 auto 14px;display:block}
+.tagline{font-family:var(--serif);font-size:1.2em;color:var(--muted);max-width:460px;margin:10px auto 20px}
+.flame{transform-origin:12px 14px;animation:flick 2.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.96,1.05) rotate(-2deg)}50%{transform:scale(1.03,.97) rotate(1.5deg)}75%{transform:scale(.98,1.03) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.nov-card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold-d)}
+.avatar svg{width:22px;height:34px}
+.avatar.big{width:96px;height:96px}
+.avatar.big svg{width:30px;height:46px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--gold-d);color:var(--gold);font-size:.82em;font-weight:600}
+label.field{display:block;margin:16px 0 6px;font-weight:600}
+.hint{font-size:.86em;color:var(--muted);margin:2px 0 8px}
+input[type=text],input[type=date],input[type=time],select{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);padding:10px 14px}
+input[type=range]{width:100%}
+.choices{display:grid;gap:10px}
+.choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px 16px}
+.choice b{display:block;font-size:1.02em}
+.choice span{display:block;color:var(--muted);font-size:.9em;margin-top:3px}
+.choice.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--gold-d)}
+.choice.on span{color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px 16px;margin:10px 0}
+.sw{flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;margin-top:2px;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle.on .sw{background:var(--gold)}
+.toggle.on .sw::after{left:21px}
+.toggle b{display:block}
+.toggle span{display:block;color:var(--muted);font-size:.9em;margin-top:3px}
+.steps-dots{display:flex;gap:6px;justify-content:center;margin:6px 0 4px}
+.steps-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.steps-dots i.on{background:var(--gold)}
+.chips{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:12px 0}
+.chip{aspect-ratio:1;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1em;position:relative;padding:0}
+.chip.sel{border-color:var(--gold);background:var(--gold-d);color:var(--gold)}
+.chip.done::after{content:"✓";position:absolute;top:1px;right:4px;font-size:.62em;color:var(--gold)}
+.chip.today{box-shadow:0 0 0 2px var(--blue) inset}
+.night-head{display:flex;gap:16px;align-items:center}
+.ref{font-family:var(--serif);color:var(--gold);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.role{display:inline-block;font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-bottom:4px}
+.role.g{background:var(--gold-d);color:var(--gold)}
+.role.t{background:var(--blue-d);color:var(--blue)}
+.role.a{background:var(--panel2);color:var(--all);border:1px solid var(--line)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0;padding:0 16px}
+details summary{font-family:var(--serif);font-size:1.12em;font-weight:600;padding:16px 0;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details .body{padding-bottom:14px}
+details ul{padding-left:20px;margin:6px 0}
+.notice{border-left:3px solid var(--gold);padding:8px 12px;background:var(--gold-d);border-radius:8px;margin:10px 0}
+/* Pray mode */
+.pray{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;background:var(--bg);z-index:5}
+.pray-top{padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.pray-top .ttl{flex:1;text-align:center;font-size:.88em;color:var(--muted);line-height:1.25}
+.pray-top .ttl b{display:block;color:var(--text);font-size:1.05em}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .2s}
+.pray-body{flex:1;overflow-y:auto;padding:22px 18px 30px;-webkit-overflow-scrolling:touch}
+.pray-inner{max-width:760px;margin:0 auto}
+.step-title{font-family:var(--serif);font-size:1.05em;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;text-align:center;margin-bottom:14px}
+.beads{display:flex;justify-content:center;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.beads i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);opacity:.45}
+.beads i.past{background:var(--gold);opacity:.6}
+.beads i.now{background:var(--gold);opacity:1;transform:scale(1.25);box-shadow:0 0 12px var(--gold)}
+.rosary{display:block;width:100%;max-width:150px;height:auto;margin:-8px auto 6px}
+@media (min-height:900px){.rosary{max-width:190px}}
+.rosary .chain{stroke:var(--line);stroke-width:1.4;fill:none}
+.rosary .bd{fill:transparent;stroke:var(--gold);stroke-width:1.3;opacity:.5;transition:all .25s}
+.rosary .bd.past{fill:var(--gold);opacity:.38}
+.rosary .bd.now{fill:var(--gold);opacity:1;stroke:#fff3c4;stroke-width:1.6;filter:url(#glow)}
+.rosary .metal{opacity:.42;transition:opacity .25s}
+.rosary .metal.past{opacity:.7}
+.rosary .metal.now{opacity:1;filter:url(#glow)}
+.rosary .halo{fill:url(#haloG);opacity:0}
+.rosary .halo.on{animation:halo 1.6s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rosary .halo.on{animation:none;opacity:.8}}
+.bead-count{text-align:center;color:var(--muted);font-size:.9em;margin:-10px 0 16px}
+.ln{padding:10px 12px;border-radius:12px;margin:6px 0;transition:background .2s}
+.ln.speaking{background:var(--panel2);box-shadow:0 0 0 1px var(--gold) inset}
+.ln .txt{font-family:var(--serif);font-size:1.38em;line-height:1.42}
+.ln.t .txt{color:var(--blue)}
+.ln.a .txt{color:var(--all)}
+.ln .sec{font-family:var(--serif);font-size:1.02em;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.38}
+.ln.i .txt{font-family:var(--sans);font-size:1.02em;color:var(--muted);font-style:italic}
+.ln.r .txt{font-size:1.12em;font-style:italic;color:var(--muted)}
+.ln.r .refline{font-size:.85em;color:var(--gold);font-weight:600;margin-bottom:2px}
+.compact .ln{padding:4px 10px;margin:2px 0}
+.compact .ln .txt{font-size:1.08em}
+.compact .ln .sec{font-size:.88em}
+.compact .role{display:none}
+.resp{color:var(--blue)}
+.ln .sec .resp{color:inherit;opacity:.85}
+.both-grid{display:block}
+@media (min-width:700px){
+  .bilingual .ln .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .bilingual .ln .sec{font-style:normal;margin-top:0;font-size:1.2em}
+  .bilingual.compact .ln .sec{font-size:1em}
+}
+.pray-ctrl{display:flex;gap:10px;align-items:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.pray-ctrl .btn{margin:0;min-height:62px}
+.pray-ctrl .nav{flex:1}
+.pray-ctrl .play{flex:none;width:74px;border-radius:50%;height:74px;min-height:74px;padding:0}
+.pray-ctrl .play svg{width:30px;height:30px}
+.done-wrap{text-align:center;padding-top:30px}
+.done-wrap .candle{width:56px;height:84px;margin:0 auto 18px;display:block}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);padding:12px 18px;border-radius:12px;z-index:20;max-width:90vw;text-align:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:48px;background:var(--panel2);border:0;border-right:1px solid var(--line);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--gold);color:#1b1408}
+body.light .seg button.on{color:#fff}
+.photo-pick{display:flex;align-items:center;gap:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="app"><div style="max-width:520px;margin:0 auto;padding:60px 22px;text-align:center;font-family:Georgia,serif;color:#f3ecdf">
+<h1 style="font-size:30px;margin:0 0 14px">Nueve Noches</h1>
+<p id="nojs" style="font-family:-apple-system,Arial,sans-serif;font-size:17px;line-height:1.5;color:#cfc6b4">Si ves esta pantalla, la app no pudo arrancar. En iPhone y iPad, la vista previa de Archivos o de un mensaje no puede correr la app. Ábrela desde su <b>enlace</b> en Safari.</p>
+</div></div>
+<script>
+window.onerror=function(msg,src,line){var el=document.getElementById("nojs");if(el){el.innerHTML+="<br><br><small style=\"color:#ff8a80\">Error: "+String(msg).replace(/</g,"&lt;")+" (línea "+line+")</small>";}};
+</script>
+<script>
+"use strict";
+/* =========================================================
+   NUEVE NOCHES — Novenario guide. Single file, offline.
+   Prayer texts: traditional prayers in common use, plus
+   original intentions written for this app.
+   ========================================================= */
+
+/* ---------- Storage ---------- */
+const KEY = "nueveNoches.v1";
+const DEFAULT_SETTINGS = {ui:"es", show:"es", scale:1, theme:"dark", readLang:"es", readMode:"leader", rosary:true, rate:0.9, voiceEs:"", voiceEn:""};
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const d = JSON.parse(raw); const st=Object.assign({},DEFAULT_SETTINGS,d.settings||{});
+      if(!d.sv || d.sv<2){ st.ui="es"; st.show="es"; st.readLang="es"; }
+      return {novs:d.novs||[], settings:st}; }
+  }catch(e){}
+  return {novs:[], settings:Object.assign({},DEFAULT_SETTINGS)};
+}
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({novs:S.novs, settings:S.settings, sv:2})); }catch(e){ toast(t("saveFail")); } }
+
+/* ---------- UI strings ---------- */
+const UI = {
+ es:{
+  tagline:"El novenario guiado paso a paso, para cuando nadie en casa sabe cómo dirigir el rosario.",
+  start:"Empezar un novenario", learn:"¿Primera vez? Qué es un novenario", privacy:"Todo se guarda solo en este teléfono. Sin anuncios y sin cuentas.",
+  myNovs:"Novenarios", newNov:"Nuevo novenario", night:"Noche", of:"de", today:"Hoy", startsOn:"Empieza", finished:"Terminado",
+  back:"Atrás", next:"Siguiente", save:"Guardar", cancel:"Cancelar",
+  s0:"¿Por quién vamos a rezar?", name:"Nombre", nameHint:"Como lo van a decir en las oraciones. Ej. José Luis, Doña Carmen.", nameReq:"Escribe el nombre para continuar.",
+  man:"Hombre", woman:"Mujer", sexHint:"Para decir “él” o “ella” en las oraciones.",
+  death:"Fecha en que falleció", deathHint:"Opcional. Sirve para el recordatorio del cabo de año.",
+  photo:"Foto", photoHint:"Opcional. Se queda solo en este teléfono.", addPhoto:"Agregar foto", changePhoto:"Cambiar foto", removePhoto:"Quitar",
+  s1:"¿Cuándo empieza?", firstNight:"Primera noche", time:"Hora del rosario", place:"Lugar", placeHint:"Opcional. Ej. Casa de la abuela, 123 Calle Lemon.",
+  s2:"¿A quién encomendamos esta oración?", s2hint:"La señora que guía casi siempre le pregunta esto a la familia. Escojan la devoción de la familia o la de su ser querido.",
+  s3:"¿Cómo quieren rezar?", s3hint:"Pueden cambiar esto después.", extras:"Partes opcionales",
+  s4:"Todo listo", padrinos:"Padrinos de la cruz", padrinosHint:"Opcional. Ej. Tío Beto y Tía Lupe.",
+  saveGo:"Guardar y ver esta noche",
+  tonight:"Esta noche", mysteries:"Misterios", reading:"Lectura de la noche", inShort:"En pocas palabras:",
+  prayMe:"Rezar · yo guío", prayApp:"La app guía en voz alta", share:"Avisar a la familia", calAll:"Agregar las 9 noches al calendario",
+  crossTitle:"Novena noche: levantamiento de la cruz", crossBody:"Al terminar el rosario de esta noche, la app incluye la oración para levantar la cruz.", crossHow:"Cómo se hace",
+  after:"Después del novenario", caboBtn:"Recordatorio del cabo de año", caboNeed:"Agrega la fecha en que falleció (Editar) para crear este recordatorio.", muertosBtn:"Recordatorio del 2 de noviembre",
+  edit:"Editar", del:"Borrar este novenario", delSure:"Toca otra vez para borrar",
+  stepOf:"Paso", decade:"Misterio", close:"Salir",
+  doneTitle:"Terminamos la noche", doneRest:"Que {N} descanse en paz.", backTonight:"Volver a esta noche",
+  settings:"Ajustes", lang:"Idioma de la app", show:"Oraciones en", both:"Los dos", size:"Tamaño de letra", theme:"Pantalla", dark:"Oscura", light:"Clara",
+  voice:"Lectura en voz alta", readLang:"Leer en", readMode:"Cómo lee la app", modeLeader:"Lee la parte del guía y espera a que la familia responda", modeAll:"Lee todo, también las respuestas",
+  rate:"Velocidad", voiceEs:"Voz en español", voiceEn:"Voz en inglés", auto:"Automática (la mejor disponible)", test:"Probar voz", noVoice:"Este teléfono no tiene voz para leer en voz alta.",
+  legendG:"Guía", legendT:"Todos", legendA:"Todos juntos",
+  calFile:"Se descargó el archivo del calendario. Ábrelo para agregarlo.", copied:"Copiado. Pégalo en WhatsApp o en un mensaje.",
+  saveFail:"No se pudo guardar en este teléfono.",
+  rosaryOnly:"Solo el rosario", summary:"Resumen",
+  upcomingNote:"El novenario empieza el", finishedNote:"Las nueve noches ya pasaron. Pueden volver a rezar cualquier noche.",
+  wake:"La pantalla se quedará encendida mientras rezan.",
+  minutes:"Duración aproximada", min:"min",
+  learnTitle:"Qué es un novenario", howToUse:"Cómo usar esta app",
+  rosaryShow:"Mostrar el rosario en pantalla", rosaryShowD:"La cuenta en la que van se ilumina con cada oración.",
+ },
+ en:{
+  tagline:"The novenario, guided step by step, for when no one at home knows how to lead the rosary.",
+  start:"Start a novenario", learn:"First time? What a novenario is", privacy:"Everything stays on this phone. No ads, no accounts.",
+  myNovs:"Novenarios", newNov:"New novenario", night:"Night", of:"of", today:"Today", startsOn:"Starts", finished:"Finished",
+  back:"Back", next:"Next", save:"Save", cancel:"Cancel",
+  s0:"Who are we praying for?", name:"Name", nameHint:"The way you will say it in the prayers. E.g. José Luis, Doña Carmen.", nameReq:"Enter the name to continue.",
+  man:"Man", woman:"Woman", sexHint:"So the prayers say “he” or “she.”",
+  death:"Date of passing", deathHint:"Optional. Used for the one-year (cabo de año) reminder.",
+  photo:"Photo", photoHint:"Optional. It stays on this phone only.", addPhoto:"Add photo", changePhoto:"Change photo", removePhoto:"Remove",
+  s1:"When does it start?", firstNight:"First night", time:"Rosary time", place:"Place", placeHint:"Optional. E.g. Grandma’s house, 123 Lemon St.",
+  s2:"Who do we entrust this prayer to?", s2hint:"The woman who leads usually asks the family this. Choose the family’s devotion or your loved one’s.",
+  s3:"How do you want to pray?", s3hint:"You can change this later.", extras:"Optional parts",
+  s4:"All set", padrinos:"Godparents of the cross", padrinosHint:"Optional. E.g. Uncle Beto and Aunt Lupe.",
+  saveGo:"Save and see tonight",
+  tonight:"Tonight", mysteries:"Mysteries", reading:"Tonight’s reading", inShort:"In short:",
+  prayMe:"Pray · I lead", prayApp:"The app leads out loud", share:"Tell the family", calAll:"Add all 9 nights to calendar",
+  crossTitle:"Ninth night: raising of the cross", crossBody:"After tonight’s rosary, the app includes the prayer for raising the cross.", crossHow:"How it’s done",
+  after:"After the novenario", caboBtn:"One-year (cabo de año) reminder", caboNeed:"Add the date of passing (Edit) to create this reminder.", muertosBtn:"November 2 reminder",
+  edit:"Edit", del:"Delete this novenario", delSure:"Tap again to delete",
+  stepOf:"Step", decade:"Mystery", close:"Exit",
+  doneTitle:"We finished night", doneRest:"May {N} rest in peace.", backTonight:"Back to tonight",
+  settings:"Settings", lang:"App language", show:"Prayers in", both:"Both", size:"Text size", theme:"Screen", dark:"Dark", light:"Light",
+  voice:"Read aloud", readLang:"Read in", readMode:"How the app reads", modeLeader:"Reads the leader’s part and waits for the family to answer", modeAll:"Reads everything, including the responses",
+  rate:"Speed", voiceEs:"Spanish voice", voiceEn:"English voice", auto:"Automatic (best available)", test:"Test voice", noVoice:"This phone has no voice for reading aloud.",
+  legendG:"Leader", legendT:"All respond", legendA:"All together",
+  calFile:"The calendar file was downloaded. Open it to add it.", copied:"Copied. Paste it into WhatsApp or a text.",
+  saveFail:"Couldn’t save on this phone.",
+  rosaryOnly:"Rosary only", summary:"Summary",
+  upcomingNote:"The novenario starts on", finishedNote:"The nine nights have passed. You can pray any night again.",
+  wake:"The screen will stay on while you pray.",
+  minutes:"About how long", min:"min",
+  learnTitle:"What a novenario is", howToUse:"How to use this app",
+  rosaryShow:"Show the rosary on screen", rosaryShowD:"The bead you are on lights up with each prayer.",
+ }
+};
+function t(k){ const d=UI[S.settings.ui]||UI.es; if(d[k]!=null) return d[k]; if(UI.es[k]!=null) return UI.es[k]; return k; }
+const L = () => S.settings.ui;
+
+/* ---------- Helpers ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fill(s, nov){
+  if(!s) return s; const f = nov && nov.sex==="f"; const n = nov ? nov.name.trim() : "";
+  return s.replace(/\{N\}/g,n).replace(/\{o\}/g,f?"a":"o").replace(/\{el\}/g,f?"ella":"él").replace(/\{lo\}/g,f?"la":"lo")
+          .replace(/\{He\}/g,f?"She":"He").replace(/\{he\}/g,f?"she":"he").replace(/\{him\}/g,f?"her":"him").replace(/\{his\}/g,f?"her":"his");
+}
+function parseD(s){ if(!s) return null; const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function fmtISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function todayD(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+function dayDiff(a,b){ return Math.round((b-a)/86400000); }
+function loc(){ return L()==="es"?"es-MX":"en-US"; }
+function fmtDate(d,opts){ return d.toLocaleDateString(loc(), opts||{weekday:"long",day:"numeric",month:"long"}); }
+function fmtTime(hm){ if(!hm) return ""; const [h,m]=hm.split(":").map(Number); const d=new Date(2000,0,1,h,m); return d.toLocaleTimeString(loc(),{hour:"numeric",minute:"2-digit"}); }
+function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+let toastTimer;
+function toast(msg){
+  document.querySelectorAll(".toast").forEach(x=>x.remove());
+  const el=document.createElement("div"); el.className="toast"; el.textContent=msg; document.body.appendChild(el);
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.remove(),3200);
+}
+
+/* ---------- Icons ---------- */
+const CANDLE = (cls="") => `<svg class="${cls}" viewBox="0 0 24 36" aria-hidden="true"><path class="flame" d="M12 2c2.6 3.4 4 5.6 4 8a4 4 0 0 1-8 0c0-2.4 1.4-4.6 4-8z" fill="#f4b942"/><path class="flame" d="M12 6.5c1.2 1.7 1.8 2.8 1.8 3.9a1.8 1.8 0 0 1-3.6 0c0-1.1.6-2.2 1.8-3.9z" fill="#fff3c4"/><rect x="7" y="15" width="10" height="20" rx="2" fill="#efe3c8"/><rect x="11.4" y="13" width="1.2" height="3" fill="#5b4a2e"/></svg>`;
+const IC = {
+  gear:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`,
+  back:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
+  fwd:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`,
+  x:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+  play:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`,
+  pause:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>`,
+  speak:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>`,
+  book:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>`,
+  share:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>`,
+  cal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  hands:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7h8"/></svg>`
+};
+
+/* =========================================================
+   PRAYER CONTENT
+   Roles: g = leader (Guía), t = all respond (Todos),
+          a = all together, i = instruction (not read aloud),
+          r = mystery reference + reflection (read by leader)
+   ========================================================= */
+const P = {
+  aveMariaPurisima:[["g","Ave María Purísima.","Hail Mary most pure."],["t","Sin pecado concebida.","Conceived without sin."]],
+  senal:[["a","Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.","By the sign of the Holy Cross, deliver us from our enemies, O Lord our God. In the name of the Father, and of the Son, and of the Holy Spirit. Amen."]],
+  contricion:[["a","Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Tú quien eres, Bondad infinita, y porque te amo sobre todas las cosas, me pesa de todo corazón haberte ofendido; también me pesa porque puedes castigarme con las penas del infierno. Ayudado de tu divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.","My Lord Jesus Christ, true God and true Man, my Creator, Father and Redeemer: because You are who You are, infinite Goodness, and because I love You above all things, I am sorry with all my heart for having offended You; I am also sorry because You can punish me with the pains of hell. With the help of Your divine grace, I firmly resolve never to sin again, to go to confession, and to fulfill the penance given to me. Amen."]],
+  credo:[["a","Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.","I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day He rose again from the dead; He ascended into heaven, and sits at the right hand of God, the Father almighty; from thence He shall come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."]],
+  padre:[["g","Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.","Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven."],["t","Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.","Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."]],
+  ave:[["g","Dios te salve, María, llena eres de gracia, el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.","Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus."],["t","Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.","Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."]],
+  gloria:[["g","Gloria al Padre, y al Hijo, y al Espíritu Santo.","Glory be to the Father, and to the Son, and to the Holy Spirit."],["t","Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.","As it was in the beginning, is now, and ever shall be, world without end. Amen."]],
+  fatima:[["a","Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.","O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially those in most need of thy mercy."]],
+  dale:[["g","Dale, Señor, a {N} el descanso eterno.","Eternal rest grant unto {N}, O Lord."],["t","Y brille para {el} la luz perpetua.","And let perpetual light shine upon {him}."],["g","Descanse en paz.","May {he} rest in peace."],["t","Amén.","Amen."]],
+  madreGracia:[["a","María, Madre de gracia, Madre de misericordia: en la vida y en la muerte, ampáranos, gran Señora.","Mary, Mother of grace, Mother of mercy: in life and in death, shelter us, great Lady."]],
+  salve:[["a","Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando, en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María! Ruega por nosotros, Santa Madre de Dios, para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.","Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary! Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen."]],
+  fieles:[["g","Que las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz.","May the souls of all the faithful departed, through the mercy of God, rest in peace."],["t","Amén.","Amen."]],
+  senalFinal:[["g","En el nombre del Padre, y del Hijo, y del Espíritu Santo.","In the name of the Father, and of the Son, and of the Holy Spirit."],["t","Amén.","Amen."]],
+};
+
+/* Litany of Loreto (includes the 2020 additions: Mother of mercy, Mother of hope, Solace of migrants) */
+const LIT_OPEN = [
+ ["Señor, ten piedad.","Señor, ten piedad.","Lord, have mercy.","Lord, have mercy."],
+ ["Cristo, ten piedad.","Cristo, ten piedad.","Christ, have mercy.","Christ, have mercy."],
+ ["Señor, ten piedad.","Señor, ten piedad.","Lord, have mercy.","Lord, have mercy."],
+ ["Cristo, óyenos.","Cristo, óyenos.","Christ, hear us.","Christ, hear us."],
+ ["Cristo, escúchanos.","Cristo, escúchanos.","Christ, graciously hear us.","Christ, graciously hear us."],
+ ["Dios, Padre celestial,","ten misericordia de nosotros.","God, the Father of heaven,","have mercy on us."],
+ ["Dios Hijo, Redentor del mundo,","ten misericordia de nosotros.","God the Son, Redeemer of the world,","have mercy on us."],
+ ["Dios Espíritu Santo,","ten misericordia de nosotros.","God the Holy Spirit,","have mercy on us."],
+ ["Santísima Trinidad, un solo Dios,","ten misericordia de nosotros.","Holy Trinity, one God,","have mercy on us."]
+];
+const MARY_ES = ["Santa María","Santa Madre de Dios","Santa Virgen de las vírgenes","Madre de Cristo","Madre de la Iglesia","Madre de la misericordia","Madre de la divina gracia","Madre de la esperanza","Madre purísima","Madre castísima","Madre siempre virgen","Madre inmaculada","Madre amable","Madre admirable","Madre del buen consejo","Madre del Creador","Madre del Salvador","Virgen prudentísima","Virgen digna de veneración","Virgen digna de alabanza","Virgen poderosa","Virgen clemente","Virgen fiel","Espejo de justicia","Trono de la sabiduría","Causa de nuestra alegría","Vaso espiritual","Vaso digno de honor","Vaso de insigne devoción","Rosa mística","Torre de David","Torre de marfil","Casa de oro","Arca de la alianza","Puerta del cielo","Estrella de la mañana","Salud de los enfermos","Refugio de los pecadores","Consuelo de los migrantes","Consoladora de los afligidos","Auxilio de los cristianos","Reina de los ángeles","Reina de los patriarcas","Reina de los profetas","Reina de los apóstoles","Reina de los mártires","Reina de los confesores","Reina de las vírgenes","Reina de todos los santos","Reina concebida sin pecado original","Reina asunta a los cielos","Reina del santísimo rosario","Reina de la familia","Reina de la paz"];
+const MARY_EN = ["Holy Mary","Holy Mother of God","Holy Virgin of virgins","Mother of Christ","Mother of the Church","Mother of mercy","Mother of divine grace","Mother of hope","Mother most pure","Mother most chaste","Mother inviolate","Mother undefiled","Mother most amiable","Mother most admirable","Mother of good counsel","Mother of our Creator","Mother of our Savior","Virgin most prudent","Virgin most venerable","Virgin most renowned","Virgin most powerful","Virgin most merciful","Virgin most faithful","Mirror of justice","Seat of wisdom","Cause of our joy","Spiritual vessel","Vessel of honor","Singular vessel of devotion","Mystical rose","Tower of David","Tower of ivory","House of gold","Ark of the covenant","Gate of heaven","Morning star","Health of the sick","Refuge of sinners","Solace of migrants","Comfort of the afflicted","Help of Christians","Queen of Angels","Queen of Patriarchs","Queen of Prophets","Queen of Apostles","Queen of Martyrs","Queen of Confessors","Queen of Virgins","Queen of all Saints","Queen conceived without original sin","Queen assumed into heaven","Queen of the most holy Rosary","Queen of families","Queen of peace"];
+const LIT_CLOSE = [
+ ["Cordero de Dios, que quitas el pecado del mundo,","perdónanos, Señor.","Lamb of God, who takes away the sins of the world,","spare us, O Lord."],
+ ["Cordero de Dios, que quitas el pecado del mundo,","escúchanos, Señor.","Lamb of God, who takes away the sins of the world,","graciously hear us, O Lord."],
+ ["Cordero de Dios, que quitas el pecado del mundo,","ten misericordia de nosotros.","Lamb of God, who takes away the sins of the world,","have mercy on us."],
+ ["Ruega por nosotros, Santa Madre de Dios.","Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo.","Pray for us, O holy Mother of God.","That we may be made worthy of the promises of Christ."]
+];
+
+/* Mysteries. Days per St. John Paul II, Rosarium Virginis Mariae 38:
+   Mon & Sat Joyful · Tue & Fri Sorrowful · Wed & Sun Glorious · Thu Luminous */
+const MYS = {
+ joy:{es:"Gozosos",en:"Joyful",adjEs:"gozoso",adjEn:"Joyful",list:[
+  ["La Anunciación del ángel a María","The Annunciation","Lc 1,26-38","Luke 1:26-38","María dice sí a Dios sin saber todo lo que vendría.","Mary says yes to God without knowing everything that would come."],
+  ["La Visitación de María a su prima Isabel","The Visitation","Lc 1,39-56","Luke 1:39-56","María se pone en camino para acompañar a Isabel.","Mary sets out to be with Elizabeth."],
+  ["El Nacimiento del Hijo de Dios en Belén","The Nativity","Lc 2,1-20","Luke 2:1-20","Dios llega al mundo pobre y pequeño, en Belén.","God comes into the world poor and small, in Bethlehem."],
+  ["La Presentación del Niño Jesús en el Templo","The Presentation in the Temple","Lc 2,22-38","Luke 2:22-38","Simeón y Ana reconocen en el Niño la luz que esperaban.","Simeon and Anna recognize in the Child the light they had waited for."],
+  ["El Niño Jesús perdido y hallado en el Templo","The Finding in the Temple","Lc 2,41-52","Luke 2:41-52","Después de tres días de angustia, María y José encuentran a Jesús.","After three days of anguish, Mary and Joseph find Jesus."]]},
+ light:{es:"Luminosos",en:"Luminous",adjEs:"luminoso",adjEn:"Luminous",list:[
+  ["El Bautismo de Jesús en el Jordán","The Baptism in the Jordan","Mt 3,13-17","Matthew 3:13-17","El Padre dice: Este es mi Hijo amado.","The Father says: This is my beloved Son."],
+  ["Las bodas de Caná","The Wedding at Cana","Jn 2,1-11","John 2:1-11","Por intercesión de María, Jesús hace su primer milagro.","At Mary’s request, Jesus works his first miracle."],
+  ["El anuncio del Reino de Dios","The Proclamation of the Kingdom","Mc 1,14-15","Mark 1:14-15","Jesús llama a convertirse y a creer en la Buena Nueva.","Jesus calls us to turn back and believe the Good News."],
+  ["La Transfiguración del Señor","The Transfiguration","Lc 9,28-36","Luke 9:28-36","Los discípulos ven por un momento la gloria de Jesús.","The disciples see Jesus’ glory for a moment."],
+  ["La institución de la Eucaristía","The Institution of the Eucharist","Lc 22,14-20","Luke 22:14-20","Jesús se queda con nosotros en el pan y el vino.","Jesus stays with us in the bread and wine."]]},
+ sorrow:{es:"Dolorosos",en:"Sorrowful",adjEs:"doloroso",adjEn:"Sorrowful",list:[
+  ["La Oración de Jesús en el Huerto","The Agony in the Garden","Lc 22,39-46","Luke 22:39-46","Jesús siente angustia y le dice al Padre: que se haga tu voluntad.","Jesus feels anguish and tells the Father: your will be done."],
+  ["La Flagelación del Señor","The Scourging at the Pillar","Mc 15,15","Mark 15:15","Jesús sufre en su cuerpo por nuestros pecados.","Jesus suffers in his body for our sins."],
+  ["La Coronación de espinas","The Crowning with Thorns","Mt 27,27-31","Matthew 27:27-31","Los soldados se burlan de Jesús y lo coronan de espinas.","The soldiers mock Jesus and crown him with thorns."],
+  ["Jesús con la cruz a cuestas","The Carrying of the Cross","Lc 23,26-32","Luke 23:26-32","Simón de Cirene ayuda a Jesús a cargar la cruz.","Simon of Cyrene helps Jesus carry the cross."],
+  ["La Crucifixión y Muerte del Señor","The Crucifixion and Death","Lc 23,33-46","Luke 23:33-46","Jesús muere diciendo: Padre, en tus manos encomiendo mi espíritu.","Jesus dies saying: Father, into your hands I commend my spirit."]]},
+ glory:{es:"Gloriosos",en:"Glorious",adjEs:"glorioso",adjEn:"Glorious",list:[
+  ["La Resurrección del Señor","The Resurrection","Lc 24,1-12","Luke 24:1-12","La tumba está vacía: la muerte no tiene la última palabra.","The tomb is empty: death does not have the last word."],
+  ["La Ascensión del Señor al cielo","The Ascension","Hch 1,6-11","Acts 1:6-11","Jesús vuelve al Padre; un día también nosotros estaremos con Él.","Jesus returns to the Father; one day we too will be with him."],
+  ["La venida del Espíritu Santo","The Descent of the Holy Spirit","Hch 2,1-13","Acts 2:1-13","El Espíritu Santo llena de valor a los apóstoles.","The Holy Spirit fills the apostles with courage."],
+  ["La Asunción de María al cielo","The Assumption of Mary","Lc 1,48-49","Luke 1:48-49","María es llevada al cielo en cuerpo y alma.","Mary is taken up to heaven, body and soul."],
+  ["La Coronación de María como Reina del cielo","The Coronation of Mary","Ap 12,1","Revelation 12:1","María, Reina del cielo, intercede por sus hijos.","Mary, Queen of heaven, intercedes for her children."]]}
+};
+const DAY_SET = ["glory","joy","sorrow","glory","light","sorrow","joy"]; // Sun..Sat
+const ORD_ES_F = ["primera","segunda","tercera","cuarta","quinta","sexta","séptima","octava","novena"];
+const ORD_ES_M = ["Primer","Segundo","Tercer","Cuarto","Quinto"];
+const ORD_EN = ["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth"];
+const ORD_EN_C = ["First","Second","Third","Fourth","Fifth"];
+
+/* Nine nights: reading + intention (original text) */
+const NIGHTS = [
+ {refEs:"Jn 11,25-26",refEn:"John 11:25-26",thEs:"Jesús es la resurrección y la vida",thEn:"Jesus is the resurrection and the life",
+  shEs:"Jesús le dice a Marta que quien cree en Él, aunque muera, vivirá.",shEn:"Jesus tells Martha that whoever believes in him will live, even though they die.",
+  inEs:"En esta primera noche ponemos a {N} en las manos de Dios, que nos creó y nos llama a la vida que no termina.",inEn:"On this first night we place {N} in the hands of God, who made us and calls us to the life that does not end."},
+ {refEs:"Jn 14,1-3",refEn:"John 14:1-3",thEs:"En la casa del Padre hay muchas moradas",thEn:"In my Father’s house there are many rooms",
+  shEs:"Jesús promete preparar un lugar para los suyos y volver por ellos.",shEn:"Jesus promises to prepare a place for his own and come back for them.",
+  inEs:"Pedimos que {N} encuentre abierta la puerta de la casa del Padre y el lugar que Jesús le preparó.",inEn:"We ask that {N} find the door of the Father’s house open, and the place Jesus prepared for {him}."},
+ {refEs:"Mt 5,4 (5,5 en algunas Biblias)",refEn:"Matthew 5:4 (5:5 in some Bibles)",thEs:"Dichosos los que lloran",thEn:"Blessed are those who mourn",
+  shEs:"Jesús promete consuelo a los que están de luto.",shEn:"Jesus promises comfort to those who grieve.",
+  inEs:"Esta noche pedimos consuelo para la familia de {N} y para todos los que hoy sienten su ausencia.",inEn:"Tonight we ask comfort for the family of {N} and for everyone who feels {his} absence today."},
+ {refEs:"Rom 8,38-39",refEn:"Romans 8:38-39",thEs:"Nada nos separa del amor de Dios",thEn:"Nothing can separate us from God’s love",
+  shEs:"San Pablo dice que ni la muerte ni la vida pueden separarnos del amor de Dios en Cristo.",shEn:"St. Paul says neither death nor life can separate us from the love of God in Christ.",
+  inEs:"Damos gracias porque el amor de Dios por {N} no terminó con su muerte.",inEn:"We give thanks that God’s love for {N} did not end with {his} death."},
+ {refEs:"2 Mac 12,43-46",refEn:"2 Maccabees 12:43-46",thEs:"Es santo orar por los difuntos",thEn:"It is holy to pray for the dead",
+  shEs:"Judas Macabeo ofrece oraciones y un sacrificio por los muertos, con fe en la resurrección.",shEn:"Judas Maccabeus offers prayers and a sacrifice for the dead, trusting in the resurrection.",
+  inEs:"Como la Iglesia lo ha hecho siempre, ofrecemos esta oración para que Dios purifique a {N} y {lo} reciba en su gloria.",inEn:"As the Church has always done, we offer this prayer so that God may purify {N} and receive {him} into his glory."},
+ {refEs:"Sal 23 (22)",refEn:"Psalm 23",thEs:"El Señor es mi pastor",thEn:"The Lord is my shepherd",
+  shEs:"Aunque camine por valles oscuros, Dios va conmigo.",shEn:"Even walking through the darkest valley, God is with me.",
+  inEs:"Pedimos que el Buen Pastor lleve a {N} de la mano hasta su casa, y que nos guíe a nosotros en estos días oscuros.",inEn:"We ask the Good Shepherd to lead {N} home by the hand, and to guide us through these dark days."},
+ {refEs:"1 Tes 4,13-14",refEn:"1 Thessalonians 4:13-14",thEs:"No como los que no tienen esperanza",thEn:"Not like those who have no hope",
+  shEs:"San Pablo pide no estar tristes como quienes no tienen esperanza, porque Dios resucitará a los que murieron en Jesús.",shEn:"St. Paul says not to grieve like those without hope, because God will raise those who died in Jesus.",
+  inEs:"Lloramos a {N}, pero no sin esperanza: creemos que {lo} volveremos a ver.",inEn:"We mourn {N}, but not without hope: we believe we will see {him} again."},
+ {refEs:"Ap 21,3-4",refEn:"Revelation 21:3-4",thEs:"Dios enjugará toda lágrima",thEn:"God will wipe away every tear",
+  shEs:"En el cielo nuevo ya no habrá muerte, ni llanto, ni dolor.",shEn:"In the new heaven there will be no more death, mourning, or pain.",
+  inEs:"Pedimos por {N} y por todas las almas que nadie recuerda, para que lleguen a donde ya no hay dolor.",inEn:"We pray for {N} and for every soul no one remembers, that they may reach the place where there is no more pain."},
+ {refEs:"Sab 3,1-3",refEn:"Wisdom 3:1-3",thEs:"Las almas de los justos están en las manos de Dios",thEn:"The souls of the just are in the hand of God",
+  shEs:"Aunque parezca que murieron, los justos están en paz.",shEn:"Though they seemed to die, the just are at peace.",
+  inEs:"En esta última noche entregamos a {N} con amor. Que descanse en paz, y que un día nos reunamos todos en la casa del Padre.",inEn:"On this last night we give {N} back to God with love. May {he} rest in peace, and may we all be together again one day in the Father’s house."}
+];
+
+/* Devotions: closing prayer (original text) */
+const DEV = {
+ none:{es:"Solo el rosario",en:"Rosary only",dEs:"Sin oración especial al final. El rosario y las oraciones por {N} quedan igual.",dEn:"No special prayer at the end. The rosary and the prayers for {N} stay the same.",lines:null},
+ guadalupe:{es:"Virgen de Guadalupe",en:"Our Lady of Guadalupe",dEs:"Le pedimos a la Morenita que presente a {N} ante su Hijo y cubra a la familia con su manto.",dEn:"We ask Our Lady of Guadalupe to present {N} to her Son and cover the family with her mantle.",
+  lines:[["g","Santa María de Guadalupe, Madre nuestra, que le dijiste a Juan Diego: “¿No estoy yo aquí, que soy tu madre?”. Esta noche te encomendamos a {N}. Preséntal{o} a tu Hijo, cúbrel{o} con tu manto y acompaña a esta familia en su dolor.","Holy Mary of Guadalupe, our Mother, who said to Juan Diego, “Am I not here, I who am your mother?”: tonight we entrust {N} to you. Present {him} to your Son, cover {him} with your mantle, and stay with this family in its grief."],["t","Amén.","Amen."]]},
+ rayos:{es:"Señor de los Rayos",en:"Señor de los Rayos (Lord of the Rays)",dEs:"El Cristo crucificado de Temastián, Jalisco. Le pedimos que reciba a {N} y dé luz a la familia en medio de la tormenta.",dEn:"The crucified Christ of Temastián, Jalisco. We ask him to receive {N} and give the family light in the middle of the storm.",
+  lines:[["g","Señor de los Rayos, Cristo crucificado, que por generaciones has escuchado a nuestras familias: esta noche te encomendamos a {N}. Por tu cruz, perdona sus pecados; por tu resurrección, dale la vida que no termina. Y a esta familia, que hoy llora, dale tu luz en medio de la tormenta.","Señor de los Rayos, crucified Christ, who for generations has listened to our families: tonight we entrust {N} to you. By your cross, forgive {his} sins; by your resurrection, give {him} the life that does not end. And to this family, grieving today, give your light in the middle of the storm."],["t","Amén.","Amen."]]},
+ corazon:{es:"Sagrado Corazón de Jesús",en:"Sacred Heart of Jesus",dEs:"Ponemos a {N} en el Corazón de Jesús, que perdona y no se cansa de amar.",dEn:"We place {N} in the Heart of Jesus, who forgives and never tires of loving.",
+  lines:[["g","Sagrado Corazón de Jesús, que tanto nos amaste, recibe a {N} en tu misericordia. Lo que no alcanzó a reparar en vida, perdónalo; lo bueno que sembró, hazlo florecer en su familia. Sagrado Corazón de Jesús,","Sacred Heart of Jesus, who loved us so much, receive {N} into your mercy. What {he} did not get to make right in life, forgive; the good {he} planted, make it bloom in {his} family. Sacred Heart of Jesus,"],["t","en ti confío.","I trust in you."]]},
+ misericordia:{es:"Divina Misericordia",en:"Divine Mercy",dEs:"Pedimos que la misericordia de Jesús lave a {N} de todo pecado y nos dé confianza a los que lloramos.",dEn:"We ask the mercy of Jesus to wash {N} of all sin and give trust to those of us who mourn.",
+  lines:[["g","Jesús misericordioso, de tu corazón abierto brotaron sangre y agua como fuente de misericordia. Lava a {N} de todo pecado y recíbel{o} en tu paz. A los que lloramos, danos confianza. Jesús,","Merciful Jesus, from your open heart flowed blood and water as a fountain of mercy. Wash {N} of every sin and receive {him} into your peace. Give us who mourn the grace to trust. Jesus,"],["t","en ti confío.","I trust in you."]]},
+ judas:{es:"San Judas Tadeo",en:"Saint Jude Thaddeus",dEs:"Le pedimos al patrón de las causas difíciles que interceda por {N} y dé fuerza a la familia.",dEn:"We ask the patron of difficult causes to intercede for {N} and give the family strength.",
+  lines:[["g","Glorioso San Judas Tadeo, apóstol del Señor y patrón de las causas difíciles: intercede por {N} ante Jesús, para que goce de su presencia, y alcanza para esta familia la fuerza que hoy le falta.","Glorious Saint Jude Thaddeus, apostle of the Lord and patron of difficult causes: intercede for {N} before Jesus, that {he} may rejoice in his presence, and obtain for this family the strength it needs today."],["t","Amén.","Amen."]]}
+};
+const DEV_ORDER = ["guadalupe","rayos","corazon","misericordia","judas","none"];
+
+const FORMS = {
+ difuntos:{es:"Rosario de difuntos",en:"Rosary for the dead",dEs:"El rosario de siempre y, después de cada misterio, se pide por {N}: “Dale, Señor, el descanso eterno”. Es la forma más común en un novenario.",dEn:"The usual rosary, and after each mystery you pray for {N}: “Eternal rest grant unto {him}.” This is the most common form for a novenario."},
+ tradicional:{es:"Rosario tradicional",en:"Traditional rosary",dEs:"El rosario como se reza cualquier día, sin la petición por {N} después de cada misterio. El ofrecimiento y las oraciones finales sí piden por {el}.",dEn:"The rosary as it is prayed on any day, without the prayer for {N} after each mystery. The opening offering and the closing prayers still pray for {him}."}
+};
+const EXTRAS = [
+ {k:"credo",es:"Credo y tres Ave Marías al inicio",en:"Creed and three Hail Marys at the start",dEs:"La forma completa de empezar el rosario. Agrega unos 3 minutos.",dEn:"The full way to begin the rosary. Adds about 3 minutes."},
+ {k:"fatima",es:"“Oh Jesús mío” después de cada misterio",en:"“O my Jesus” after each mystery",dEs:"La oración que la Virgen enseñó en Fátima en 1917. Muy común.",dEn:"The prayer Our Lady taught at Fatima in 1917. Very common."},
+ {k:"madreGracia",es:"“María, Madre de gracia” después de cada misterio",en:"“Mary, Mother of grace” after each mystery",dEs:"Jaculatoria corta que muchas familias mexicanas dicen al terminar cada misterio. Hay varias formas; aquí va una de las más comunes.",dEn:"A short prayer many Mexican families say after each mystery. There are several versions; this is one of the most common."},
+ {k:"letania",es:"Letanía de la Virgen",en:"Litany of the Blessed Virgin",dEs:"Alabanzas a María con la respuesta “ruega por nosotros”. Agrega unos 5 minutos.",dEn:"Praises of Mary answered with “pray for us.” Adds about 5 minutes."},
+ {k:"canto",es:"Pausa para un canto",en:"Pause for a song",dEs:"Un momento al final para cantar la alabanza que la familia escoja.",dEn:"A moment at the end to sing a hymn the family chooses."},
+ {k:"cruz",es:"Levantamiento de la cruz (novena noche)",en:"Raising of the cross (ninth night)",dEs:"Costumbre de muchas familias mexicanas para cerrar el novenario. La app agrega la oración al final de la novena noche.",dEn:"A custom in many Mexican families to close the novenario. The app adds the prayer at the end of the ninth night."}
+];
+
+/* =========================================================
+   STEP BUILDER
+   ========================================================= */
+function setForDate(d){ return DAY_SET[d.getDay()]; }
+function nightDate(nov,n){ return addDays(parseD(nov.start), n-1); }
+function St(sec, es, en, lines, extra){ return Object.assign({sec, title:{es,en}, lines:lines.map(l=>{ const o={r:l[0],es:l[1],en:l[2]}; if(l[3]!=null){ o.resp={es:l[3],en:l[4]}; } return o; })}, extra||{}); }
+
+function buildSteps(nov, n){
+  const ex = nov.ex||{}; const steps=[]; const N = NIGHTS[n-1];
+  const setK = setForDate(nightDate(nov,n)); const M = MYS[setK];
+  const O = {es:"Inicio",en:"Opening"};
+  const mark=(id)=>{ steps[steps.length-1].rb=id; };
+  steps.push(St(O,"Saludo","Greeting",P.aveMariaPurisima)); mark("cross");
+  steps.push(St(O,"La señal de la cruz","The sign of the cross",P.senal)); mark("cross");
+  steps.push(St(O,"Ofrecimiento","Offering",[
+    ["g",`Señor Dios nuestro, en esta ${ORD_ES_F[n-1]} noche del novenario te ofrecemos este santo rosario por el eterno descanso de {N}. ${N.inEs} Te lo pedimos por Jesucristo, nuestro Señor.`,
+         `Lord our God, on this ${ORD_EN[n-1]} night of the novenario we offer you this holy rosary for the eternal rest of {N}. ${N.inEn} We ask this through Christ our Lord.`],
+    ["t","Amén.","Amen."]])); mark("cross");
+  steps.push(St(O,"Acto de contrición","Act of contrition",P.contricion)); mark("cross");
+  if(ex.credo){
+    steps.push(St(O,"Credo","Apostles’ Creed",P.credo)); mark("cross");
+    steps.push(St(O,"Padre nuestro","Our Father",P.padre)); mark("L0");
+    const ints=[["Por la fe","For an increase of faith"],["Por la esperanza","For an increase of hope"],["Por la caridad","For an increase of charity"]];
+    ints.forEach((x,i)=>{ steps.push(St(O,"Ave María","Hail Mary",[["i",x[0],x[1]],...P.ave],{bead:{n:i+1,of:3}})); mark("s"+(i+1)); });
+    steps.push(St(O,"Gloria","Glory be",P.gloria)); mark("L1");
+  }
+  M.list.forEach((m,i)=>{
+    const sec={es:`${ORD_ES_M[i]} misterio ${M.adjEs}`,en:`${ORD_EN_C[i]} ${M.adjEn} Mystery`, dec:i+1};
+    steps.push(St(sec,`${ORD_ES_M[i]} misterio`,`${ORD_EN_C[i]} mystery`,[
+      ["g",`${ORD_ES_M[i]} misterio ${M.adjEs}: ${m[0]}.`,`The ${ORD_EN_C[i]} ${M.adjEn} Mystery: ${m[1]}.`],
+      ["r",m[4],m[5]]],{ref:{es:m[2],en:m[3]}})); const big = i===0?"L1":"L"+(i+1); mark(big);
+    steps.push(St(sec,"Padre nuestro","Our Father",P.padre)); mark(big);
+    for(let b=1;b<=10;b++){ steps.push(St(sec,"Ave María","Hail Mary",P.ave,{bead:{n:b,of:10}})); mark("d"+(i+1)+"b"+b); }
+    const after = i<4 ? "L"+(i+2) : "medal";
+    steps.push(St(sec,"Gloria","Glory be",P.gloria)); mark(after);
+    if(ex.fatima){ steps.push(St(sec,"Oh Jesús mío","O my Jesus",P.fatima)); mark(after); }
+    if(nov.form!=="tradicional"){ steps.push(St(sec,"Por "+"{N}","For {N}",P.dale)); mark(after); }
+    if(ex.madreGracia){ steps.push(St(sec,"María, Madre de gracia","Mary, Mother of grace",P.madreGracia)); mark(after); }
+  });
+  const C = {es:"Final",en:"Closing"};
+  steps.push(St(C,"La Salve","Hail, Holy Queen",P.salve));
+  if(ex.letania){
+    const lines=[];
+    lines.push(["i","El guía dice cada invocación; todos responden lo que está en azul.","The leader says each invocation; everyone answers with the part in blue."]);
+    LIT_OPEN.forEach(x=>lines.push(["g",x[0],x[2],x[1],x[3]]));
+    MARY_ES.forEach((x,i)=>lines.push(["g",x+",",MARY_EN[i]+",","ruega por nosotros.","pray for us."]));
+    LIT_CLOSE.forEach(x=>lines.push(["g",x[0],x[2],x[1],x[3]]));
+    steps.push(St(C,"Letanía de la Virgen","Litany of the Blessed Virgin",lines,{compact:true}));
+  }
+  const dv = DEV[nov.devotion]||DEV.none;
+  if(dv.lines) steps.push(St(C,dv.es,dv.en,dv.lines));
+  if(ex.canto) steps.push(St(C,"Canto","Song",[["i","Momento para un canto. La familia puede cantar la alabanza que escoja. Cuando terminen, toquen “Siguiente”.","Time for a song. The family can sing the hymn of its choice. When you finish, tap “Next.”"]],{pause:true}));
+  steps.push(St(C,"Por "+"{N}","For {N}",P.dale));
+  steps.push(St(C,"Por todos los difuntos","For all the faithful departed",P.fieles));
+  steps.push(St(C,"La señal de la cruz","The sign of the cross",P.senalFinal)); mark("cross");
+  if(n===9 && ex.cruz){
+    const pad = (nov.padrinos||"").trim();
+    steps.push(St({es:"Levantamiento de la cruz",en:"Raising of the cross"},"Levantamiento de la cruz","Raising of the cross",[
+      ["i", (pad?`Padrinos de la cruz: ${pad}. `:"")+"Los padrinos se acercan a la cruz. Mientras se dice esta oración, la levantan según la costumbre de la familia.",
+            (pad?`Godparents of the cross: ${pad}. `:"")+"The godparents come to the cross. While this prayer is said, they raise it according to the family’s custom."],
+      ["g","Señor Jesús, que por tu cruz nos diste la vida: al levantar esta cruz, levantamos también nuestra esperanza. Recibe a {N} en tu Reino, y que esta familia cargue su cruz contigo, sin perder la fe.","Lord Jesus, by your cross you gave us life: as we raise this cross, we also raise our hope. Receive {N} into your Kingdom, and may this family carry its cross with you, without losing faith."],
+      ["t","Amén.","Amen."],
+      ["g","Dale, Señor, a {N} el descanso eterno.","Eternal rest grant unto {N}, O Lord."],["t","Y brille para {el} la luz perpetua.","And let perpetual light shine upon {him}."],
+      ["g","Descanse en paz.","May {he} rest in peace."],["t","Amén.","Amen."]
+    ]));
+  }
+  steps.forEach(x=>{ if(!x.rb) x.rb = x.sec===C ? "medal" : "cross"; });
+  const fin = steps[steps.length-1]; if(fin.title.es==="Levantamiento de la cruz") fin.rb="cross";
+  steps.push({sec:C, title:{es:"",en:""}, lines:[], done:true});
+  return steps;
+}
+function estMinutes(nov){
+  const ex=nov.ex||{}; let m=22; if(ex.credo) m+=3; if(ex.letania) m+=5; if(ex.canto) m+=4; if(ex.fatima) m+=1; if(ex.madreGracia) m+=1; if(nov.form!=="tradicional") m+=2;
+  return m;
+}
+
+/* =========================================================
+   STATE + RENDER
+   ========================================================= */
+const V = {view:"home", novId:null, night:1, steps:[], idx:0, setupStep:0, draft:null, auto:false, delArm:false, editing:false};
+const $app = document.getElementById("app");
+function nov(){ return S.novs.find(x=>x.id===V.novId); }
+function applyTheme(){ document.body.classList.toggle("light", S.settings.theme==="light"); document.documentElement.style.setProperty("--scale", S.settings.scale); document.documentElement.lang = L(); }
+
+function go(view, opts){ if(V.view==="pray" && view!=="pray"){ stopSpeech(); releaseWake(); } Object.assign(V, {view}, opts||{}); render(); window.scrollTo(0,0); }
+
+function header(backTo){
+  return `<header class="top">
+    ${backTo ? `<button class="icon-btn" data-act="${backTo}" aria-label="${esc(t("back"))}">${IC.back}</button>` : `<button class="brand" data-act="home">${CANDLE()}<span>Nueve Noches</span></button>`}
+    <div class="top-actions">
+      <button class="icon-btn" data-act="settings" aria-label="${esc(t("settings"))}">${IC.gear}</button>
+    </div></header>`;
+}
+function avatar(n, big){ return n.photo ? `<img class="avatar ${big?"big":""}" src="${n.photo}" alt="">` : `<div class="avatar ${big?"big":""}">${CANDLE()}</div>`; }
+function status(n){
+  const d=dayDiff(parseD(n.start),todayD())+1;
+  if(d<1) return {kind:"up", night:1, label:`${t("startsOn")} ${fmtDate(parseD(n.start),{weekday:"short",day:"numeric",month:"short"})}`};
+  if(d>9) return {kind:"done", night:9, label:t("finished")};
+  return {kind:"now", night:d, label:`${t("night")} ${d} ${t("of")} 9 · ${t("today")}`};
+}
+
+function render(){
+  applyTheme();
+  const v=V.view;
+  if(v==="home") return renderHome();
+  if(v==="setup") return renderSetup();
+  if(v==="tonight") return renderTonight();
+  if(v==="pray") return renderPray();
+  if(v==="learn") return renderLearn();
+  if(v==="settings") return renderSettings();
+}
+
+function renderHome(){
+  let h = header();
+  h += `<main class="wrap">`;
+  if(!S.novs.length){
+    h += `<div class="hero">${CANDLE("candle")}<h1>Nueve Noches</h1><p class="tagline">${esc(t("tagline"))}</p></div>
+      <button class="btn primary" data-act="newNov">${IC.plus}${esc(t("start"))}</button>
+      <button class="btn" data-act="learn">${IC.book}${esc(t("learn"))}</button>`;
+  }else{
+    h += `<h2 style="margin-top:8px">${esc(t("myNovs"))}</h2>`;
+    S.novs.slice().sort((a,b)=>b.created-a.created).forEach(n=>{
+      const s=status(n);
+      h += `<button class="nov-card" data-act="openNov" data-id="${n.id}">${avatar(n)}<div><h3>${esc(n.name)}</h3><span class="pill">${esc(s.label)}</span></div></button>`;
+    });
+    h += `<button class="btn primary" data-act="newNov">${IC.plus}${esc(t("newNov"))}</button>
+      <button class="btn" data-act="learn">${IC.book}${esc(t("learn"))}</button>`;
+  }
+  h += `<p class="muted small" style="text-align:center;margin-top:18px">${esc(t("privacy"))}</p></main>`;
+  $app.innerHTML = h;
+}
+
+/* ---------- Setup wizard ---------- */
+function newDraft(){ return {id:uid(), name:"", sex:"m", death:"", photo:"", start:fmtISO(todayD()), time:"19:00", place:"", devotion:"guadalupe", form:"difuntos", ex:{credo:true,fatima:true,madreGracia:true,letania:false,canto:true,cruz:false}, padrinos:"", done:[], created:Date.now()}; }
+function renderSetup(){
+  const d=V.draft, s=V.setupStep, lang=L();
+  let h = header("setupBack") + `<main class="wrap"><div class="steps-dots">${[0,1,2,3,4].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>`;
+  if(s===0){
+    h += `<h2>${esc(t("s0"))}</h2>
+      <label class="field" for="f-name">${esc(t("name"))}</label><p class="hint">${esc(t("nameHint"))}</p>
+      <input type="text" id="f-name" data-field="name" value="${esc(d.name)}" autocomplete="off">
+      <label class="field">${lang==="es"?"Él o ella":"He or she"}</label><p class="hint">${esc(t("sexHint"))}</p>
+      <div class="two"><button class="choice ${d.sex==="m"?"on":""}" data-act="setSex" data-v="m"><b>${esc(t("man"))}</b></button><button class="choice ${d.sex==="f"?"on":""}" data-act="setSex" data-v="f"><b>${esc(t("woman"))}</b></button></div>
+      <label class="field" for="f-death">${esc(t("death"))}</label><p class="hint">${esc(t("deathHint"))}</p>
+      <input type="date" id="f-death" data-field="death" value="${esc(d.death)}">
+      <label class="field">${esc(t("photo"))}</label><p class="hint">${esc(t("photoHint"))}</p>
+      <div class="photo-pick">${avatar(d)}<div style="flex:1">
+        <label class="btn" style="margin:0 0 8px" for="f-photo">${esc(d.photo?t("changePhoto"):t("addPhoto"))}</label>
+        <input class="sr" type="file" id="f-photo" accept="image/*">
+        ${d.photo?`<button class="btn ghost" style="margin:0;min-height:44px" data-act="removePhoto">${esc(t("removePhoto"))}</button>`:""}
+      </div></div>`;
+  }else if(s===1){
+    h += `<h2>${esc(t("s1"))}</h2>
+      <label class="field" for="f-start">${esc(t("firstNight"))}</label><input type="date" id="f-start" data-field="start" value="${esc(d.start)}">
+      <label class="field" for="f-time">${esc(t("time"))}</label><input type="time" id="f-time" data-field="time" value="${esc(d.time)}">
+      <label class="field" for="f-place">${esc(t("place"))}</label><p class="hint">${esc(t("placeHint"))}</p><input type="text" id="f-place" data-field="place" value="${esc(d.place)}">`;
+  }else if(s===2){
+    h += `<h2>${esc(t("s2"))}</h2><p class="muted">${esc(t("s2hint"))}</p><div class="choices" style="margin-top:14px">`;
+    DEV_ORDER.forEach(k=>{ const v=DEV[k]; h+=`<button class="choice ${d.devotion===k?"on":""}" data-act="setDev" data-v="${k}"><b>${esc(v[lang])}</b><span>${esc(fill(lang==="es"?v.dEs:v.dEn, nameOr(d)))}</span></button>`; });
+    h += `</div>`;
+  }else if(s===3){
+    h += `<h2>${esc(t("s3"))}</h2><p class="muted">${esc(t("s3hint"))}</p><div class="choices" style="margin-top:14px">`;
+    Object.keys(FORMS).forEach(k=>{ const v=FORMS[k]; h+=`<button class="choice ${d.form===k?"on":""}" data-act="setForm" data-v="${k}"><b>${esc(v[lang])}</b><span>${esc(fill(lang==="es"?v.dEs:v.dEn, nameOr(d)))}</span></button>`; });
+    h += `</div><h3 style="margin-top:22px">${esc(t("extras"))}</h3>`;
+    EXTRAS.forEach(x=>{ h+=`<button class="toggle ${d.ex[x.k]?"on":""}" data-act="toggleEx" data-v="${x.k}"><span class="sw"></span><div><b>${esc(x[lang])}</b><span>${esc(lang==="es"?x.dEs:x.dEn)}</span></div></button>`; });
+    if(d.ex.cruz) h += `<label class="field" for="f-pad">${esc(t("padrinos"))}</label><p class="hint">${esc(t("padrinosHint"))}</p><input type="text" id="f-pad" data-field="padrinos" value="${esc(d.padrinos)}">`;
+  }else{
+    const exOn = EXTRAS.filter(x=>d.ex[x.k]).map(x=>x[lang]);
+    h += `<h2>${esc(t("s4"))}</h2><div class="card"><div class="night-head">${avatar(d,true)}<div><h2 style="margin:0">${esc(d.name)}</h2>
+      <p class="muted">${esc(cap(fmtDate(parseD(d.start))))} · ${esc(fmtTime(d.time))}</p>${d.place?`<p class="muted small">${esc(d.place)}</p>`:""}</div></div></div>
+      <div class="card"><p><b>${esc(DEV[d.devotion][lang])}</b></p><p>${esc(FORMS[d.form][lang])}</p>
+      ${exOn.length?`<ul class="small muted" style="padding-left:18px;margin:6px 0 0">${exOn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      <p class="small muted" style="margin-top:10px">${esc(t("minutes"))}: ~${estMinutes(d)} ${esc(t("min"))}</p></div>`;
+  }
+  h += `<div class="btn-row" style="margin-top:22px">
+    ${s>0?`<button class="btn" data-act="setupPrev">${esc(t("back"))}</button>`:""}
+    ${s<4?`<button class="btn primary" data-act="setupNext">${esc(t("next"))}</button>`:`<button class="btn primary" data-act="setupSave">${esc(t("saveGo"))}</button>`}
+  </div></main>`;
+  $app.innerHTML = h;
+  const fp=document.getElementById("f-photo"); if(fp) fp.addEventListener("change",onPhoto);
+}
+function nameOr(d){ return Object.assign({},d,{name: d.name.trim() || (L()==="es"?"su ser querido":"your loved one")}); }
+function onPhoto(e){
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ const img=new Image(); img.onload=()=>{
+      const max=480, r=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement("canvas");
+      c.width=Math.round(img.width*r); c.height=Math.round(img.height*r); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      V.draft.photo=c.toDataURL("image/jpeg",0.82); render(); };
+    img.src=rd.result; };
+  rd.readAsDataURL(f);
+}
+
+/* ---------- Tonight ---------- */
+function renderTonight(){
+  const n=nov(); if(!n) return go("home");
+  const lang=L(), st=status(n), k=V.night, NT=NIGHTS[k-1], d=nightDate(n,k), setK=setForDate(d), M=MYS[setK];
+  const todayN = st.kind==="now"?st.night:0;
+  let h = header("home") + `<main class="wrap">
+   <div class="card"><div class="night-head">${avatar(n,true)}<div><h2 style="margin:0">${esc(n.name)}</h2>
+     <p class="muted small" style="margin-top:4px">${esc(t("night"))} ${k} ${esc(t("of"))} 9 · ${esc(cap(fmtDate(d)))}${n.time?` · ${esc(fmtTime(n.time))}`:""}</p>
+     ${n.place?`<p class="muted small">${esc(n.place)}</p>`:""}</div></div>
+     ${st.kind==="up"?`<div class="notice small">${esc(t("upcomingNote"))} ${esc(fmtDate(parseD(n.start)))}.</div>`:""}
+     ${st.kind==="done"?`<div class="notice small">${esc(t("finishedNote"))}</div>`:""}
+     <div class="chips">${[1,2,3,4,5,6,7,8,9].map(i=>`<button class="chip ${i===k?"sel":""} ${(n.done||[]).includes(i)?"done":""} ${i===todayN?"today":""}" data-act="pickNight" data-v="${i}" aria-label="${esc(t("night"))} ${i}">${i}</button>`).join("")}</div>
+     <p style="margin:2px 0 0"><span class="pill">${esc(t("mysteries"))} ${esc(M[lang])}</span></p>
+   </div>
+   <div class="card"><p class="muted small" style="margin:0 0 4px">${esc(t("reading"))}</p>
+     <h3>${esc(lang==="es"?NT.thEs:NT.thEn)}</h3><p class="ref" style="margin:4px 0">${esc(lang==="es"?NT.refEs:NT.refEn)}</p>
+     <p><span class="muted">${esc(t("inShort"))}</span> ${esc(lang==="es"?NT.shEs:NT.shEn)}</p></div>
+   <button class="btn primary" data-act="pray" data-auto="0">${IC.hands}${esc(t("prayMe"))}</button>
+   <button class="btn" data-act="pray" data-auto="1">${IC.speak}${esc(t("prayApp"))}</button>
+   <p class="muted small" style="text-align:center;margin:0">${esc(t("minutes"))}: ~${estMinutes(n)} ${esc(t("min"))}</p>
+   <div class="btn-row" style="margin-top:8px"><button class="btn" data-act="share">${IC.share}${esc(t("share"))}</button></div>
+   <button class="btn" data-act="calAll">${IC.cal}${esc(t("calAll"))}</button>`;
+  if(k===9 && n.ex && n.ex.cruz){
+    h += `<div class="card"><h3>${esc(t("crossTitle"))}</h3><p class="muted">${esc(t("crossBody"))}</p>${n.padrinos?`<p><b>${esc(t("padrinos"))}:</b> ${esc(n.padrinos)}</p>`:""}
+      <button class="btn ghost" data-act="learn" data-open="cruz">${IC.book}${esc(t("crossHow"))}</button></div>`;
+  }
+  h += `<div class="card"><h3>${esc(t("after"))}</h3>
+    ${n.death?`<button class="btn" data-act="calCabo">${IC.cal}${esc(t("caboBtn"))}</button>`:`<p class="muted small">${esc(t("caboNeed"))}</p>`}
+    <button class="btn" data-act="calMuertos">${IC.cal}${esc(t("muertosBtn"))}</button></div>
+   <div class="btn-row"><button class="btn ghost" data-act="editNov">${esc(t("edit"))}</button></div>
+   <button class="btn danger" data-act="delNov">${esc(V.delArm?t("delSure"):t("del"))}</button>
+  </main>`;
+  $app.innerHTML = h;
+}
+
+/* ---------- Rosary graphic ---------- */
+const ROSARY = (()=>{
+  const order=["cross","L0","s1","s2","s3","L1"]; const pos={};
+  const cx=150, cy=118, r=98, slots=55;
+  // loop: slot 0 = medal (bottom); then decade 1, L2, decade 2, L3 ... decade 5
+  const loop=["medal"]; for(let d=1; d<=5; d++){ for(let b=1;b<=10;b++) loop.push("d"+d+"b"+b); if(d<5) loop.push("L"+(d+1)); }
+  loop.forEach((id,k)=>{ const a=(90 + k*360/slots)*Math.PI/180; pos[id]={x:cx+r*Math.cos(a), y:cy+r*Math.sin(a)}; });
+  pos.L1={x:cx,y:cy+r+30}; pos.s3={x:cx,y:cy+r+50}; pos.s2={x:cx,y:cy+r+64}; pos.s1={x:cx,y:cy+r+78}; pos.L0={x:cx,y:cy+r+100}; pos.cross={x:cx,y:cy+r+118};
+  for(let d=1; d<=5; d++){ for(let b=1;b<=10;b++) order.push("d"+d+"b"+b); if(d<5) order.push("L"+(d+1)); }
+  order.push("medal");
+  return {pos, order, cx, cy, r};
+})();
+function rosarySVG(cur){
+  const {pos, order, cx, cy, r} = ROSARY; const ci = order.indexOf(cur);
+  const cls = id => { const i=order.indexOf(id); return i<ci ? "past" : i===ci ? "now" : ""; };
+  let g = `<circle class="chain" cx="${cx}" cy="${cy}" r="${r}"/><line class="chain" x1="${cx}" y1="${cy+r}" x2="${cx}" y2="${pos.cross.y-4}"/>`;
+  const halo = (p,rad,on)=>`<circle class="halo ${on?"on":""}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad}"/>`;
+  Object.keys(pos).forEach(id=>{
+    if(id==="cross"||id==="medal") return;
+    const p=pos[id], big=id[0]==="L", c=cls(id), rad=(big?6.6:3.9)*(c==="now"?1.6:1);
+    if(c==="now") g += halo(p, big?20:15, true);
+    g += `<circle class="bd ${c}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rad}"/>`;
+  });
+  const m=pos.medal, mc=cls("medal");
+  if(mc==="now") g += halo(m,18,true);
+  g += `<g class="metal ${mc}"><ellipse cx="${m.x}" cy="${m.y+1}" rx="7.2" ry="9.4" fill="url(#gold)" stroke="#7a5520" stroke-width=".8"/>
+    <ellipse cx="${m.x}" cy="${m.y+1}" rx="5" ry="7.1" fill="none" stroke="#fff3c4" stroke-opacity=".55" stroke-width=".6"/>
+    <path d="M${m.x} ${m.y-3.6} v8.8 M${m.x-2.6} ${m.y-.6} h5.2" stroke="#7a5520" stroke-width="1.1" stroke-linecap="round"/></g>`;
+  const x=pos.cross.x, T=pos.cross.y, cc=cls("cross");
+  if(cc==="now") g += `<circle class="halo on" cx="${x}" cy="${T+32}" r="34"/>`;
+  const bud=(px,py,dx,dy)=>{ const ox=dy, oy=dx; // perpendicular offsets
+    return `<circle cx="${px+dx*2.2}" cy="${py+dy*2.2}" r="3.7"/><circle cx="${px-dx*1.2+ox*3.4}" cy="${py-dy*1.2+oy*3.4}" r="2.9"/><circle cx="${px-dx*1.2-ox*3.4}" cy="${py-dy*1.2-oy*3.4}" r="2.9"/>`; };
+  g += `<g class="metal ${cc}">
+    <g fill="url(#gold)" stroke="#7a5520" stroke-width=".7">
+      <rect x="${x-3.2}" y="${T}" width="6.4" height="66" rx="1"/>
+      <rect x="${x-21}" y="${T+14}" width="42" height="6.4" rx="1"/>
+      ${bud(x,T,0,-1)}${bud(x,T+66,0,1)}${bud(x-21,T+17.2,-1,0)}${bud(x+21,T+17.2,1,0)}
+      <rect x="${x-3.2}" y="${T}" width="6.4" height="66" rx="1" stroke="none"/>
+      <rect x="${x-21}" y="${T+14}" width="42" height="6.4" rx="1" stroke="none"/>
+    </g>
+    <rect x="${x-3.3}" y="${T+3.2}" width="6.6" height="3.1" rx=".4" fill="#fff3c4" fill-opacity=".9" stroke="#7a5520" stroke-width=".3"/>
+    <g fill="url(#ivory)" stroke="#7a5520" stroke-width=".3" stroke-linejoin="round">
+      <path d="M ${(x+(-2.7)).toFixed(2)} ${(T+(15.1)).toFixed(2)} C ${(x+(-8)).toFixed(2)} ${(T+(14.3)).toFixed(2)} ${(x+(-13)).toFixed(2)} ${(T+(13.9)).toFixed(2)} ${(x+(-18.3)).toFixed(2)} ${(T+(14.1)).toFixed(2)} L ${(x+(-18.7)).toFixed(2)} ${(T+(15.5)).toFixed(2)} C ${(x+(-13.6)).toFixed(2)} ${(T+(16.1)).toFixed(2)} ${(x+(-8.2)).toFixed(2)} ${(T+(17.3)).toFixed(2)} ${(x+(-3.0)).toFixed(2)} ${(T+(18.9)).toFixed(2)} Z"/><path d="M ${(x+(2.7)).toFixed(2)} ${(T+(15.1)).toFixed(2)} C ${(x+(8)).toFixed(2)} ${(T+(14.3)).toFixed(2)} ${(x+(13)).toFixed(2)} ${(T+(13.9)).toFixed(2)} ${(x+(18.3)).toFixed(2)} ${(T+(14.1)).toFixed(2)} L ${(x+(18.7)).toFixed(2)} ${(T+(15.5)).toFixed(2)} C ${(x+(13.6)).toFixed(2)} ${(T+(16.1)).toFixed(2)} ${(x+(8.2)).toFixed(2)} ${(T+(17.3)).toFixed(2)} ${(x+(3.0)).toFixed(2)} ${(T+(18.9)).toFixed(2)} Z"/><path d="M ${(x+(-2.9)).toFixed(2)} ${(T+(15.0)).toFixed(2)} C ${(x+(-3.6)).toFixed(2)} ${(T+(19)).toFixed(2)} ${(x+(-3.1)).toFixed(2)} ${(T+(24)).toFixed(2)} ${(x+(-2.4)).toFixed(2)} ${(T+(28.5)).toFixed(2)} L ${(x+(-3.3)).toFixed(2)} ${(T+(32.6)).toFixed(2)} L ${(x+(-2.0)).toFixed(2)} ${(T+(34.0)).toFixed(2)} C ${(x+(-2.2)).toFixed(2)} ${(T+(40)).toFixed(2)} ${(x+(-1.6)).toFixed(2)} ${(T+(47)).toFixed(2)} ${(x+(-0.9)).toFixed(2)} ${(T+(53)).toFixed(2)} L ${(x+(0.8)).toFixed(2)} ${(T+(54.6)).toFixed(2)} L ${(x+(1.2)).toFixed(2)} ${(T+(53)).toFixed(2)} C ${(x+(1.7)).toFixed(2)} ${(T+(47)).toFixed(2)} ${(x+(2.3)).toFixed(2)} ${(T+(40)).toFixed(2)} ${(x+(2.1)).toFixed(2)} ${(T+(34.0)).toFixed(2)} L ${(x+(3.3)).toFixed(2)} ${(T+(32.6)).toFixed(2)} L ${(x+(2.4)).toFixed(2)} ${(T+(28.5)).toFixed(2)} C ${(x+(3.1)).toFixed(2)} ${(T+(24)).toFixed(2)} ${(x+(3.6)).toFixed(2)} ${(T+(19)).toFixed(2)} ${(x+(2.9)).toFixed(2)} ${(T+(15.0)).toFixed(2)} Z"/>
+      <path d="M ${(x+(-2.6)).toFixed(2)} ${(T+(28.4)).toFixed(2)} L ${(x+(2.6)).toFixed(2)} ${(T+(28.4)).toFixed(2)} L ${(x+(3.6)).toFixed(2)} ${(T+(32.7)).toFixed(2)} L ${(x+(1.3)).toFixed(2)} ${(T+(33.5)).toFixed(2)} L ${(x+(0.1)).toFixed(2)} ${(T+(32.3)).toFixed(2)} L ${(x+(-1.4)).toFixed(2)} ${(T+(33.7)).toFixed(2)} L ${(x+(-3.6)).toFixed(2)} ${(T+(32.7)).toFixed(2)} Z" fill="#e6d6b8"/>
+      <circle cx="${x+1}" cy="${T+12.1}" r="2.45"/>
+    </g>
+  </g>`;
+  return `<svg class="rosary" viewBox="0 0 300 ${Math.ceil(T+76)}" role="img" aria-label="Rosario"><defs><radialGradient id="haloG"><stop offset="0" stop-color="#f4c46a" stop-opacity=".6"/><stop offset=".55" stop-color="#f4c46a" stop-opacity=".18"/><stop offset="1" stop-color="#f4c46a" stop-opacity="0"/></radialGradient><linearGradient id="ivory" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8e4"/><stop offset=".6" stop-color="#f3e3bf"/><stop offset="1" stop-color="#d9c08e"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset=".45" stop-color="#e2b05a"/><stop offset="1" stop-color="#9c6d26"/></linearGradient><filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${g}</svg>`;
+}
+
+/* ---------- Pray ---------- */
+function lineHTML(l, n, i){
+  const lang=L(), show=S.settings.show;
+  const prim = show==="both" ? lang : show;
+  const sec = show==="both" ? (lang==="es"?"en":"es") : null;
+  const txt = x => esc(fill(l[x], n)) + (l.resp ? ` <span class="resp">${esc(l.resp[x])}</span>` : "");
+  const roleLbl = {g:t("legendG"),t:t("legendT"),a:t("legendA")}[l.r];
+  let body = `<div class="txt">${txt(prim)}</div>` + (sec?`<div class="sec">${txt(sec)}</div>`:"");
+  if(sec) body = `<div class="pair"><div class="txt">${txt(prim)}</div><div class="sec">${txt(sec)}</div></div>`;
+  return `<div class="ln ${l.r}" data-ln="${i}">${roleLbl?`<span class="role ${l.r}">${esc(roleLbl)}</span>`:""}${body}</div>`;
+}
+function renderPray(){
+  const n=nov(); const st=V.steps[V.idx]; const lang=L();
+  const total=V.steps.length; const pct=Math.round(V.idx/(total-1)*100);
+  const secTitle = fill(st.sec[lang]||"", n);
+  let inner="";
+  if(st.done){
+    if(!(n.done||[]).includes(V.night)){ n.done=(n.done||[]).concat(V.night); save(); }
+    inner = `<div class="done-wrap">${CANDLE("candle")}<h2>${esc(t("doneTitle"))} ${V.night}</h2><p class="tagline" style="margin-top:6px">${esc(fill(t("doneRest"),n))}</p>
+      <button class="btn primary" data-act="exitPray">${esc(t("backTonight"))}</button>
+      <button class="btn" data-act="share">${IC.share}${esc(t("share"))}</button></div>`;
+  }else{
+    let title = fill(st.title[lang],n);
+    inner = (S.settings.rosary && st.rb ? rosarySVG(st.rb) : "") + `<div class="step-title">${esc(title)}</div>`;
+    if(st.bead && S.settings.rosary){ inner += `<div class="bead-count" style="margin:-8px 0 14px">${st.bead.n} / ${st.bead.of}</div>`; }
+    else if(st.bead){ inner += `<div class="beads">${Array.from({length:st.bead.of},(_,i)=>`<i class="${i+1<st.bead.n?"past":i+1===st.bead.n?"now":""}"></i>`).join("")}</div><div class="bead-count">${st.bead.n} / ${st.bead.of}</div>`; }
+    const lines = st.lines.map((l,i)=>{
+      if(l.r==="r"){
+        const show=S.settings.show, prim=show==="both"?lang:show, sec=show==="both"?(lang==="es"?"en":"es"):null;
+        return `<div class="ln r" data-ln="${i}"><div class="refline">${esc(st.ref[prim])}</div><div class="txt">${esc(l[prim])}</div>${sec?`<div class="sec">${esc(l[sec])}</div>`:""}</div>`;
+      }
+      return lineHTML(l,n,i);
+    }).join("");
+    inner += `<div class="${S.settings.show==="both"?"bilingual":""} ${st.compact?"compact":""}">${lines}</div>`;
+  }
+  const playing = V.auto;
+  $app.innerHTML = `<div class="pray">
+    <div class="pray-top"><button class="icon-btn" data-act="exitPray" aria-label="${esc(t("close"))}">${IC.x}</button>
+      <div class="ttl"><b>${esc(secTitle)}</b>${esc(t("night"))} ${V.night} ${esc(t("of"))} 9 · ${esc(n.name)}</div>
+      <span class="small muted" style="min-width:44px;text-align:right">${V.idx+1}/${total}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="pray-body" id="prayBody"><div class="pray-inner">${inner}</div></div>
+    ${st.done?"":`<div class="pray-ctrl">
+      <button class="btn nav" data-act="stepPrev" ${V.idx===0?"disabled":""} aria-label="${esc(t("back"))}">${IC.back}${esc(t("back"))}</button>
+      <button class="btn play ${playing?"primary":""}" data-act="togglePlay" aria-label="${esc(t("prayApp"))}">${playing?IC.pause:IC.speak}</button>
+      <button class="btn nav primary" data-act="stepNext" aria-label="${esc(t("next"))}">${esc(t("next"))}${IC.fwd}</button></div>`}
+  </div>`;
+  const pb=document.getElementById("prayBody");
+  let sx=null, sy=null;
+  pb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX; sy=e.touches[0].clientY;},{passive:true});
+  pb.addEventListener("touchend",e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5){ dx<0?stepGo(1,true):stepGo(-1,true); } sx=null; },{passive:true});
+}
+function stepGo(d, user){
+  const ni=V.idx+d; if(ni<0||ni>=V.steps.length) return;
+  if(user){ stopSpeech(); }
+  V.idx=ni; renderPray();
+  const pb=document.getElementById("prayBody"); if(pb) pb.scrollTop=0;
+  if(V.auto && !V.steps[V.idx].done) playStep(); else if(V.steps[V.idx].done){ V.auto=false; }
+}
+
+/* =========================================================
+   SPEECH
+   ========================================================= */
+const SP = {token:0, voices:[], timer:null};
+const hasTTS = "speechSynthesis" in window;
+function loadVoices(){ if(!hasTTS) return; SP.voices = speechSynthesis.getVoices()||[]; }
+if(hasTTS){ loadVoices(); speechSynthesis.onvoiceschanged = ()=>{ loadVoices(); if(V.view==="settings") renderSettings(); }; }
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ|fred|junior|ralph|kathy|grandpa|grandma|rocko|shelley|flo|eddy|reed|sandy/i;
+function scoreVoice(v, lang){
+  const vl=(v.lang||"").toLowerCase().replace("_","-"); if(!vl.startsWith(lang)) return -999;
+  let s=0;
+  if(lang==="es"){ if(/es-(mx|us|419)/.test(vl)) s+=4; else if(vl==="es-es") s+=1; else s+=2; }
+  else { if(vl==="en-us") s+=3; else s+=1; }
+  const nm=v.name||"";
+  if(/premium|enhanced|natural|neural|wavenet|journey|studio/i.test(nm)) s+=8;
+  if(/google/i.test(nm)) s+=3;
+  if(/siri/i.test(nm)) s+=5;
+  if(/microsoft/i.test(nm) && /online/i.test(nm)) s+=6;
+  if(/compact|espeak|eloquence/i.test(nm)) s-=6;
+  if(NOVELTY.test(nm)) s-=20;
+  if(v.localService) s+=1;
+  return s;
+}
+function pickVoice(lang){
+  const want = lang==="es"?S.settings.voiceEs:S.settings.voiceEn;
+  if(want){ const v=SP.voices.find(x=>x.name===want); if(v) return v; }
+  let best=null, bs=-998; SP.voices.forEach(v=>{ const s=scoreVoice(v,lang); if(s>bs){bs=s;best=v;} }); return best;
+}
+function chunks(text){
+  const parts = text.match(/[^.;:!?¡¿]+[.;:!?]*\s*/g) || [text]; const out=[]; let cur="";
+  parts.forEach(p=>{ if((cur+p).length>180 && cur){ out.push(cur.trim()); cur=p; } else cur+=p; });
+  if(cur.trim()) out.push(cur.trim()); return out;
+}
+function speakOne(text, lang, tok){
+  return new Promise(res=>{
+    if(!hasTTS || tok!==SP.token) return res();
+    const u=new SpeechSynthesisUtterance(text); const v=pickVoice(lang);
+    if(v){ u.voice=v; u.lang=v.lang; } else u.lang = lang==="es"?"es-MX":"en-US";
+    u.rate=S.settings.rate; u.onend=()=>res(); u.onerror=()=>res();
+    speechSynthesis.speak(u);
+  });
+}
+async function speakText(text, lang, tok){ for(const c of chunks(text)){ if(tok!==SP.token) return; await speakOne(c, lang, tok); } }
+function sleep(ms, tok){ return new Promise(res=>{ SP.timer=setTimeout(res,ms); }); }
+function pauseFor(text){ const w=text.split(/\s+/).length; return Math.min(14000, 900 + w*480/S.settings.rate); }
+function markLine(i){ document.querySelectorAll(".ln.speaking").forEach(x=>x.classList.remove("speaking")); if(i==null) return;
+  const el=document.querySelector(`.ln[data-ln="${i}"]`); if(el){ el.classList.add("speaking"); el.scrollIntoView({block:"nearest",behavior:"smooth"}); } }
+async function playStep(){
+  if(!hasTTS){ toast(t("noVoice")); V.auto=false; renderPray(); return; }
+  const tok=++SP.token; const n=nov(); const st=V.steps[V.idx]; const lang=S.settings.readLang;
+  for(let i=0;i<st.lines.length;i++){
+    if(tok!==SP.token) return;
+    const l=st.lines[i]; const text=fill(l[lang],n);
+    markLine(i);
+    if(l.r==="i") { await sleep(600,tok); continue; }
+    if(l.r==="t" && S.settings.readMode==="leader"){ await sleep(pauseFor(text),tok); continue; }
+    await speakText(text, lang, tok);
+    if(tok!==SP.token) return;
+    if(l.resp){
+      if(S.settings.readMode==="leader") await sleep(pauseFor(l.resp[lang]),tok);
+      else await speakText(l.resp[lang], lang, tok);
+      if(tok!==SP.token) return;
+    }
+    await sleep(250,tok);
+  }
+  if(tok!==SP.token) return;
+  markLine(null);
+  if(V.auto){
+    if(st.pause){ V.auto=false; renderPray(); return; }
+    if(V.idx < V.steps.length-1){ V.idx++; renderPray(); const pb=document.getElementById("prayBody"); if(pb) pb.scrollTop=0; if(V.steps[V.idx].done){ V.auto=false; return; } playStep(); }
+  }
+}
+function stopSpeech(){ SP.token++; clearTimeout(SP.timer); if(hasTTS) speechSynthesis.cancel(); markLine(null); }
+function togglePlay(){
+  if(V.auto){ V.auto=false; stopSpeech(); renderPray(); }
+  else {
+    V.auto=true;
+    if(V.steps[V.idx].pause && V.idx < V.steps.length-1){ V.idx++; }
+    renderPray(); if(V.steps[V.idx].done){ V.auto=false; return; } playStep();
+  }
+}
+
+/* Keep screen on while praying */
+let wakeLock=null;
+async function requestWake(){ try{ if("wakeLock" in navigator){ wakeLock = await navigator.wakeLock.request("screen"); } }catch(e){} }
+function releaseWake(){ try{ if(wakeLock){ wakeLock.release(); wakeLock=null; } }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && V.view==="pray") requestWake(); });
+
+/* =========================================================
+   CALENDAR (.ics) + SHARE
+   ========================================================= */
+function icsEsc(s){ return String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;"); }
+function fold(line){ const out=[]; let s=line; while(s.length>73){ out.push(s.slice(0,73)); s=" "+s.slice(73); } out.push(s); return out.join("\r\n"); }
+function icsStamp(){ return new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z"); }
+function icsLocal(d,hm){ const [h,m]=(hm||"19:00").split(":"); return fmtISO(d).replace(/-/g,"")+"T"+h.padStart(2,"0")+m.padStart(2,"0")+"00"; }
+function icsDate(d){ return fmtISO(d).replace(/-/g,""); }
+function icsFile(events){
+  const L2=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nueve Noches//Novenario//ES","CALSCALE:GREGORIAN"];
+  events.forEach(e=>{
+    L2.push("BEGIN:VEVENT","UID:"+uid()+"@nuevenoches","DTSTAMP:"+icsStamp());
+    if(e.allDay){ L2.push("DTSTART;VALUE=DATE:"+icsDate(e.date), "DTEND;VALUE=DATE:"+icsDate(addDays(e.date,1))); }
+    else { L2.push("DTSTART:"+icsLocal(e.date,e.time), "DURATION:PT"+(e.mins||45)+"M"); }
+    if(e.rrule) L2.push("RRULE:"+e.rrule);
+    L2.push(fold("SUMMARY:"+icsEsc(e.title)));
+    if(e.loc) L2.push(fold("LOCATION:"+icsEsc(e.loc)));
+    if(e.desc) L2.push(fold("DESCRIPTION:"+icsEsc(e.desc)));
+    L2.push("BEGIN:VALARM","ACTION:DISPLAY",fold("DESCRIPTION:"+icsEsc(e.title)), e.allDay?"TRIGGER:PT9H":"TRIGGER:-PT30M","END:VALARM","END:VEVENT");
+  });
+  L2.push("END:VCALENDAR"); return L2.join("\r\n");
+}
+let DL=null;
+try{ if(window.claude && typeof window.claude.use==="function"){ window.claude.use("downloads").then(d=>{ DL=d; }).catch(()=>{}); } }catch(e){}
+function download(name, text){
+  let framed=false; try{ framed = window.self!==window.top; }catch(e){ framed=true; }
+  if(framed){
+    if(DL){ DL.save({filename:name, data:text}).then(()=>toast(t("calFile"))).catch(()=>toast(L()==="es"?"No se guardó el archivo del calendario.":"The calendar file wasn’t saved.")); return; }
+    toast(L()==="es"?"Desde aquí no se pueden guardar fechas en el calendario. Abre el archivo de la app en Safari para usar este botón.":"Calendar files can’t be saved from here. Open the app file in Safari to use this button."); return; }
+  try{
+    const blob=new Blob([text],{type:"text/calendar;charset=utf-8"}); const url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000); toast(t("calFile"));
+  }catch(e){ toast("Error"); }
+}
+function safeName(s){ return (s||"novenario").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"novenario"; }
+function calAll(n){
+  const lang=L(); const ev=[];
+  for(let k=1;k<=9;k++){ const d=nightDate(n,k), M=MYS[setForDate(d)];
+    ev.push({date:d,time:n.time,mins:estMinutes(n)+10,loc:n.place,
+      title: lang==="es"?`Novenario por ${n.name} · Noche ${k} de 9`:`Novenario for ${n.name} · Night ${k} of 9`,
+      desc: lang==="es"?`Misterios ${M.es}. Lectura: ${NIGHTS[k-1].refEs}.`:`${M.en} Mysteries. Reading: ${NIGHTS[k-1].refEn}.`}); }
+  download(`novenario-${safeName(n.name)}.ics`, icsFile(ev));
+}
+function calCabo(n){
+  const d=parseD(n.death); const y=new Date(d.getFullYear()+1,d.getMonth(),d.getDate()); const lang=L();
+  download(`cabo-de-ano-${safeName(n.name)}.ics`, icsFile([{allDay:true,date:y,rrule:"FREQ=YEARLY",
+    title: lang==="es"?`Cabo de año de ${n.name}`:`Anniversary (cabo de año) of ${n.name}`,
+    desc: lang==="es"?`Aniversario del fallecimiento de ${n.name}. Muchas familias rezan el rosario o mandan decir una misa.`:`Anniversary of ${n.name}'s passing. Many families pray the rosary or have a Mass said.`}]));
+}
+function calMuertos(n){
+  const now=todayD(); let y=now.getFullYear(); let d=new Date(y,10,2); if(d<now) d=new Date(y+1,10,2); const lang=L();
+  download(`2-de-noviembre-${safeName(n.name)}.ics`, icsFile([{allDay:true,date:d,rrule:"FREQ=YEARLY",
+    title: lang==="es"?`Día de los Fieles Difuntos · Rezar por ${n.name}`:`All Souls’ Day · Pray for ${n.name}`,
+    desc: lang==="es"?"2 de noviembre, día en que la Iglesia reza por todos los difuntos.":"November 2, the day the Church prays for all the faithful departed."}]));
+}
+async function share(n){
+  const lang=L(), k=V.night, d=nightDate(n,k), M=MYS[setForDate(d)];
+  const lines = lang==="es"
+    ? [`🕯️ Novenario por ${n.name}`, `Noche ${k} de 9 · ${cap(fmtDate(d))}${n.time?` · ${fmtTime(n.time)}`:""}`, n.place?`Lugar: ${n.place}`:"", `Misterios ${M.es}`, "Los esperamos para rezar juntos."]
+    : [`🕯️ Novenario for ${n.name}`, `Night ${k} of 9 · ${cap(fmtDate(d))}${n.time?` · ${fmtTime(n.time)}`:""}`, n.place?`Place: ${n.place}`:"", `${M.en} Mysteries`, "Please join us to pray together."];
+  const text = lines.filter(Boolean).join("\n");
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e && e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text); toast(t("copied")); }
+  catch(e){ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); }
+}
+
+/* =========================================================
+   LEARN
+   ========================================================= */
+const LEARN = {
+ es:[
+  {id:"que",h:"¿Qué es un novenario?",b:`<p>Son nueve noches seguidas de oración por una persona que murió. Casi siempre se reza el rosario en la casa de la familia, con parientes, vecinos y amigos.</p><p>Se reza por dos razones: para pedir por el alma de la persona y para acompañar a la familia en los primeros días del duelo.</p>`},
+  {id:"nueve",h:"¿Por qué nueve días?",b:`<p>El libro de los Hechos cuenta que, después de que Jesús subió al cielo, los apóstoles se quedaron orando juntos con María mientras esperaban al Espíritu Santo (Hch 1,14). Esos días entre la Ascensión y Pentecostés son el origen tradicional de las novenas.</p>`},
+  {id:"porque",h:"¿Por qué rezamos por los difuntos?",b:`<p>La Iglesia enseña que nuestra oración ayuda a quienes murieron en amistad con Dios pero todavía necesitan purificarse antes de entrar al cielo (Catecismo, 1030–1032). La Biblia ya habla de orar por los difuntos como algo santo y piadoso (2 Mac 12,43-46).</p>`},
+  {id:"altar",h:"Cómo preparar el altar",b:`<ul><li>Una foto de la persona.</li><li>Una veladora o varias velas.</li><li>Flores.</li><li>Un crucifijo o una cruz.</li><li>La imagen de la Virgen o del santo de la devoción que escogieron.</li><li>Agua bendita, si tienen.</li></ul><p>No hay una sola forma correcta. Usen lo que tengan en casa.</p>`},
+  {id:"guiar",h:"Cómo guiar, aunque nunca lo hayas hecho",b:`<p>Cada oración tiene una etiqueta:</p><ul><li><b style="color:var(--gold)">Guía</b>: lo dice la persona que dirige.</li><li><b style="color:var(--blue)">Todos</b>: lo responden todos los demás.</li><li><b>Todos juntos</b>: lo dicen todos al mismo tiempo.</li></ul><p>En las Ave Marías, las cuentas de arriba te dicen en cuál vas, para que no pierdas la cuenta.</p><p>Si nadie quiere guiar, toquen <b>“La app guía en voz alta”</b>. La app lee la parte del guía y espera a que la familia responda. En Ajustes pueden hacer que lea todo.</p><p>La pantalla se queda encendida mientras rezan.</p>`},
+  {id:"cruz",h:"El levantamiento de la cruz",b:`<p>En muchas familias mexicanas, durante el velorio se forma en el piso una cruz de cal, arena o flores donde estuvo el cuerpo, con velas alrededor. Se deja ahí durante las nueve noches.</p><p>En la novena noche, después del rosario, los padrinos de la cruz la levantan mientras se reza o se canta. Lo que se recoge se lleva después al panteón o a la iglesia.</p><p>Las costumbres cambian de región a región y de familia a familia. Sigan la de su familia; la app solo pone la oración para ese momento.</p>`},
+  {id:"despues",h:"Después del novenario",b:`<p>Muchas familias vuelven a rezar o mandan decir una misa al cumplirse un año de la muerte (el cabo de año), y cada 2 de noviembre, Día de los Fieles Difuntos. En la pantalla de cada novenario pueden crear esos recordatorios en su calendario.</p>`},
+ ],
+ en:[
+  {id:"que",h:"What is a novenario?",b:`<p>It is nine nights in a row of prayer for someone who has died. Usually the rosary is prayed at the family’s home with relatives, neighbors and friends.</p><p>It is prayed for two reasons: to pray for the person’s soul, and to stay close to the family in the first days of grief.</p>`},
+  {id:"nueve",h:"Why nine days?",b:`<p>The Acts of the Apostles tells how, after Jesus ascended to heaven, the apostles stayed together in prayer with Mary while they waited for the Holy Spirit (Acts 1:14). Those days between the Ascension and Pentecost are the traditional origin of novenas.</p>`},
+  {id:"porque",h:"Why do we pray for the dead?",b:`<p>The Church teaches that our prayer helps those who died in friendship with God but still need purification before entering heaven (Catechism, 1030–1032). Scripture already speaks of praying for the dead as something holy and devout (2 Maccabees 12:43-46).</p>`},
+  {id:"altar",h:"How to set up the altar",b:`<ul><li>A photo of the person.</li><li>A veladora (devotional candle) or several candles.</li><li>Flowers.</li><li>A crucifix or a cross.</li><li>An image of Our Lady or of the saint whose devotion you chose.</li><li>Holy water, if you have it.</li></ul><p>There is no single right way. Use what you have at home.</p>`},
+  {id:"guiar",h:"How to lead, even if you never have",b:`<p>Every prayer has a label:</p><ul><li><b style="color:var(--gold)">Leader</b>: said by the person leading.</li><li><b style="color:var(--blue)">All respond</b>: answered by everyone else.</li><li><b>All together</b>: said by everyone at the same time.</li></ul><p>During the Hail Marys, the beads at the top show which one you are on, so you never lose count.</p><p>If no one wants to lead, tap <b>“The app leads out loud.”</b> The app reads the leader’s part and waits for the family to answer. In Settings you can have it read everything.</p><p>The screen stays on while you pray.</p>`},
+  {id:"cruz",h:"The raising of the cross",b:`<p>In many Mexican families, during the wake a cross of lime, sand or flowers is laid on the floor where the body rested, with candles around it. It stays there through the nine nights.</p><p>On the ninth night, after the rosary, the godparents of the cross (padrinos) raise it while the family prays or sings. What is gathered is later taken to the cemetery or the church.</p><p>Customs vary by region and by family. Follow your family’s custom; the app only provides the prayer for that moment.</p>`},
+  {id:"despues",h:"After the novenario",b:`<p>Many families pray again or have a Mass said on the first anniversary of the death (the cabo de año), and every November 2, All Souls’ Day. On each novenario’s screen you can add those reminders to your calendar.</p>`},
+ ]
+};
+function renderLearn(){
+  const lang=L(); const open=V.learnOpen||"";
+  let h = header(V.novId?"backTonight":"home") + `<main class="wrap"><h2 style="margin-top:6px">${esc(t("learnTitle"))}</h2>`;
+  LEARN[lang].forEach(s=>{ h += `<details ${s.id===open?"open":""} id="L-${s.id}"><summary>${esc(s.h)}</summary><div class="body">${s.b}</div></details>`; });
+  h += `<div class="legend" style="margin-top:16px"><span class="role g">${esc(t("legendG"))}</span><span class="role t">${esc(t("legendT"))}</span><span class="role a">${esc(t("legendA"))}</span></div></main>`;
+  $app.innerHTML = h;
+  if(open){ const el=document.getElementById("L-"+open); if(el) el.scrollIntoView({block:"start"}); }
+}
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+function renderSettings(){
+  const s=S.settings;
+  const seg=(key, opts)=>`<div class="seg">${opts.map(o=>`<button class="${s[key]===o[0]?"on":""}" data-act="set" data-k="${key}" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div>`;
+  const vopts=(lang)=>{ const list=SP.voices.filter(v=>(v.lang||"").toLowerCase().startsWith(lang)).sort((a,b)=>scoreVoice(b,lang)-scoreVoice(a,lang));
+    const cur=lang==="es"?s.voiceEs:s.voiceEn;
+    return `<option value="">${esc(t("auto"))}</option>`+list.map(v=>`<option value="${esc(v.name)}" ${v.name===cur?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join(""); };
+  let h = header(V.prev||"home") + `<main class="wrap"><h2 style="margin-top:6px">${esc(t("settings"))}</h2>
+    <label class="field">${esc(t("lang"))}</label>${seg("ui",[["es","Español"],["en","English"]])}
+    <label class="field">${esc(t("show"))}</label>${seg("show",[["es","Español"],["en","English"],["both",t("both")]])}
+    <label class="field" for="f-scale">${esc(t("size"))}</label><input type="range" id="f-scale" min="0.85" max="1.6" step="0.05" value="${s.scale}" data-set="scale">
+    <label class="field">${esc(t("theme"))}</label>${seg("theme",[["dark",t("dark")],["light",t("light")]])}
+    <button class="toggle ${s.rosary?"on":""}" data-act="toggleRosary" style="margin-top:18px"><span class="sw"></span><div><b>${esc(t("rosaryShow"))}</b><span>${esc(t("rosaryShowD"))}</span></div></button>
+    <h3 style="margin-top:26px">${esc(t("voice"))}</h3>
+    ${hasTTS?"":`<p class="notice small">${esc(t("noVoice"))}</p>`}
+    <label class="field">${esc(t("readLang"))}</label>${seg("readLang",[["es","Español"],["en","English"]])}
+    <label class="field">${esc(t("readMode"))}</label>
+    <div class="choices"><button class="choice ${s.readMode==="leader"?"on":""}" data-act="set" data-k="readMode" data-v="leader"><b>${esc(t("modeLeader"))}</b></button>
+      <button class="choice ${s.readMode==="all"?"on":""}" data-act="set" data-k="readMode" data-v="all"><b>${esc(t("modeAll"))}</b></button></div>
+    <label class="field" for="f-rate">${esc(t("rate"))}</label><input type="range" id="f-rate" min="0.6" max="1.3" step="0.05" value="${s.rate}" data-set="rate">
+    <label class="field" for="f-ves">${esc(t("voiceEs"))}</label><select id="f-ves" data-set="voiceEs">${vopts("es")}</select>
+    <label class="field" for="f-ven">${esc(t("voiceEn"))}</label><select id="f-ven" data-set="voiceEn">${vopts("en")}</select>
+    <button class="btn" data-act="testVoice">${IC.speak}${esc(t("test"))}</button>
+    <p class="muted small" style="text-align:center;margin-top:20px">Nueve Noches · ${esc(t("privacy"))}</p></main>`;
+  $app.innerHTML = h;
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+$app.addEventListener("click", e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act, v=b.dataset.v;
+  if(a!=="delNov") V.delArm=false;
+  switch(a){
+    case "home": go("home",{novId:null}); break;
+    case "toggleLang": S.settings.ui = L()==="es"?"en":"es"; save(); render(); break;
+    case "settings": stopSpeech(); V.prev = V.view==="tonight"?"backTonight":"home"; go("settings"); break;
+    case "learn": V.learnOpen=b.dataset.open||""; go("learn"); break;
+    case "backTonight": go(V.novId?"tonight":"home"); break;
+    case "newNov": V.draft=newDraft(); V.setupStep=0; V.editing=false; go("setup"); break;
+    case "openNov": { const n=S.novs.find(x=>x.id===b.dataset.id); V.novId=n.id; V.night=status(n).night; go("tonight"); break; }
+    case "setupBack": if(V.setupStep>0){ V.setupStep--; render(); } else go(V.editing?"tonight":"home"); break;
+    case "setupPrev": V.setupStep--; render(); window.scrollTo(0,0); break;
+    case "setupNext":
+      if(V.setupStep===0 && !V.draft.name.trim()){ toast(t("nameReq")); const f=document.getElementById("f-name"); if(f) f.focus(); return; }
+      if(V.setupStep===1 && !V.draft.start){ V.draft.start=fmtISO(todayD()); }
+      V.setupStep++; render(); window.scrollTo(0,0); break;
+    case "setupSave": {
+      const d=V.draft; d.name=d.name.trim();
+      const i=S.novs.findIndex(x=>x.id===d.id); if(i>=0) S.novs[i]=d; else S.novs.push(d);
+      save(); V.novId=d.id; V.night=status(d).night; go("tonight"); break; }
+    case "setSex": V.draft.sex=v; render(); break;
+    case "setDev": V.draft.devotion=v; render(); break;
+    case "setForm": V.draft.form=v; render(); break;
+    case "toggleEx": V.draft.ex[v]=!V.draft.ex[v]; render(); break;
+    case "removePhoto": V.draft.photo=""; render(); break;
+    case "pickNight": V.night=Number(v); render(); break;
+    case "pray": {
+      const n=nov(); V.steps=buildSteps(n,V.night); V.idx=0; V.auto=b.dataset.auto==="1";
+      go("pray"); requestWake(); if(V.auto) playStep(); break; }
+    case "exitPray": V.auto=false; go("tonight"); break;
+    case "stepNext": stepGo(1,true); break;
+    case "stepPrev": stepGo(-1,true); break;
+    case "togglePlay": togglePlay(); break;
+    case "share": share(nov()); break;
+    case "calAll": calAll(nov()); break;
+    case "calCabo": calCabo(nov()); break;
+    case "calMuertos": calMuertos(nov()); break;
+    case "editNov": V.draft=JSON.parse(JSON.stringify(nov())); V.setupStep=0; V.editing=true; go("setup"); break;
+    case "delNov":
+      if(!V.delArm){ V.delArm=true; render(); }
+      else { S.novs=S.novs.filter(x=>x.id!==V.novId); save(); V.delArm=false; go("home",{novId:null}); }
+      break;
+    case "set": S.settings[b.dataset.k]=v; save(); render(); break;
+    case "toggleRosary": S.settings.rosary=!S.settings.rosary; save(); render(); break;
+    case "testVoice": { stopSpeech(); const tok=++SP.token; const lang=S.settings.readLang;
+      speakText(lang==="es"?"Dios te salve, María, llena eres de gracia, el Señor es contigo.":"Hail Mary, full of grace, the Lord is with thee.", lang, tok); break; }
+  }
+});
+$app.addEventListener("input", e=>{
+  const f=e.target.dataset.field; if(f && V.draft){ V.draft[f]=e.target.value; return; }
+  const s=e.target.dataset.set; if(s){ S.settings[s] = (s==="scale"||s==="rate") ? Number(e.target.value) : e.target.value; save(); if(s==="scale") applyTheme(); }
+});
+$app.addEventListener("change", e=>{
+  const s=e.target.dataset.set; if(s==="voiceEs"||s==="voiceEn"){ S.settings[s]=e.target.value; save(); }
+});
+document.addEventListener("keydown", e=>{
+  if(V.view!=="pray") return;
+  if(e.key==="ArrowRight"||e.key===" "){ e.preventDefault(); stepGo(1,true); }
+  else if(e.key==="ArrowLeft"){ stepGo(-1,true); }
+  else if(e.key==="Escape"){ V.auto=false; go("tonight"); }
+});
+
+render();
+</script>
+</body>
+</html>
