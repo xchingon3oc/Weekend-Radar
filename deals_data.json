@@ -10,7 +10,7 @@
     "savings": 67,
     "savingsPercent": 43,
     "isHot": true,
-    "foundAt": "2026-11-21T14:10:42.473400",
+    "foundAt": "2026-11-25T16:50:20.077648",
     "bookingUrl": "https://www.kayak.com/flights/LAX-LAS"
   },
   {
@@ -24,7 +24,7 @@
     "savings": 74,
     "savingsPercent": 37,
     "isHot": true,
-    "foundAt": "2026-11-21T14:10:42.473408",
+    "foundAt": "2026-11-25T16:50:20.077655",
     "bookingUrl": "https://www.kayak.com/flights/ONT-SFO"
   },
   {
@@ -38,7 +38,7 @@
     "savings": 67,
     "savingsPercent": 50,
     "isHot": true,
-    "foundAt": "2026-11-21T14:10:42.473411",
+    "foundAt": "2026-11-25T16:50:20.077660",
     "bookingUrl": "https://www.kayak.com/flights/SNA-PHX"
   }
 ]
