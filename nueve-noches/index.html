@@ -166,6 +166,10 @@ details ul{padding-left:20px;margin:6px 0}
 .seg button:last-child{border-right:0}
 .seg button.on{background:var(--gold);color:#1b1408}
 body.light .seg button.on{color:#fff}
+.partner{text-align:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:6px 0 14px;background:var(--panel)}
+.partner small{display:block;color:var(--muted);font-size:.82em;letter-spacing:.04em}
+.partner b{display:block;font-family:var(--serif);font-size:1.25em;margin-top:2px}
+.partner a{display:inline-block;margin-top:6px;color:var(--gold);font-weight:600;text-decoration:none;min-height:32px;line-height:32px}
 .photo-pick{display:flex;align-items:center;gap:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -188,7 +192,7 @@ window.onerror=function(msg,src,line){var el=document.getElementById("nojs");if(
 
 /* ---------- Storage ---------- */
 const KEY = "nueveNoches.v1";
-const DEFAULT_SETTINGS = {ui:"es", show:"es", scale:1, theme:"dark", readLang:"es", readMode:"leader", rosary:true, rate:0.9, voiceEs:"", voiceEn:""};
+const DEFAULT_SETTINGS = {ui:"es", show:"es", scale:1, theme:"dark", readLang:"es", readMode:"leader", rosary:true, partnerName:"", partnerPhone:"", rate:0.9, voiceEs:"", voiceEn:""};
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
@@ -235,6 +239,7 @@ const UI = {
   wake:"La pantalla se quedará encendida mientras rezan.",
   minutes:"Duración aproximada", min:"min",
   learnTitle:"Qué es un novenario", howToUse:"Cómo usar esta app",
+  partner:"Funeraria", partnerHint:"Para mostrar la app con el nombre de una funeraria. Se guarda solo en este aparato.", partnerName:"Nombre de la funeraria", partnerPhone:"Teléfono", offeredBy:"Ofrecido por",
   rosaryShow:"Mostrar el rosario en pantalla", rosaryShowD:"La cuenta en la que van se ilumina con cada oración.",
  },
  en:{
@@ -269,6 +274,7 @@ const UI = {
   wake:"The screen will stay on while you pray.",
   minutes:"About how long", min:"min",
   learnTitle:"What a novenario is", howToUse:"How to use this app",
+  partner:"Funeral home", partnerHint:"Shows the app with a funeral home’s name. Saved only on this device.", partnerName:"Funeral home name", partnerPhone:"Phone", offeredBy:"Offered by",
   rosaryShow:"Show the rosary on screen", rosaryShowD:"The bead you are on lights up with each prayer.",
  }
 };
@@ -565,15 +571,21 @@ function render(){
   if(v==="settings") return renderSettings();
 }
 
+function partnerHTML(){
+  const n=(S.settings.partnerName||"").trim(), ph=(S.settings.partnerPhone||"").trim();
+  if(!n) return "";
+  const tel=ph.replace(/[^0-9+]/g,"");
+  return `<div class="partner"><small>${esc(t("offeredBy"))}</small><b>${esc(n)}</b>${ph?`<a href="tel:${esc(tel)}">${esc(ph)}</a>`:""}</div>`;
+}
 function renderHome(){
   let h = header();
   h += `<main class="wrap">`;
   if(!S.novs.length){
-    h += `<div class="hero">${CANDLE("candle")}<h1>Nueve Noches</h1><p class="tagline">${esc(t("tagline"))}</p></div>
+    h += `<div class="hero">${CANDLE("candle")}<h1>Nueve Noches</h1><p class="tagline">${esc(t("tagline"))}</p></div>${partnerHTML()}
       <button class="btn primary" data-act="newNov">${IC.plus}${esc(t("start"))}</button>
       <button class="btn" data-act="learn">${IC.book}${esc(t("learn"))}</button>`;
   }else{
-    h += `<h2 style="margin-top:8px">${esc(t("myNovs"))}</h2>`;
+    h += partnerHTML() + `<h2 style="margin-top:8px">${esc(t("myNovs"))}</h2>`;
     S.novs.slice().sort((a,b)=>b.created-a.created).forEach(n=>{
       const s=status(n);
       h += `<button class="nov-card" data-act="openNov" data-id="${n.id}">${avatar(n)}<div><h3>${esc(n.name)}</h3><span class="pill">${esc(s.label)}</span></div></button>`;
@@ -750,7 +762,7 @@ function renderPray(){
   if(st.done){
     if(!(n.done||[]).includes(V.night)){ n.done=(n.done||[]).concat(V.night); save(); }
     inner = `<div class="done-wrap">${CANDLE("candle")}<h2>${esc(t("doneTitle"))} ${V.night}</h2><p class="tagline" style="margin-top:6px">${esc(fill(t("doneRest"),n))}</p>
-      <button class="btn primary" data-act="exitPray">${esc(t("backTonight"))}</button>
+      ${partnerHTML()}<button class="btn primary" data-act="exitPray">${esc(t("backTonight"))}</button>
       <button class="btn" data-act="share">${IC.share}${esc(t("share"))}</button></div>`;
   }else{
     let title = fill(st.title[lang],n);
@@ -990,6 +1002,9 @@ function renderSettings(){
     return `<option value="">${esc(t("auto"))}</option>`+list.map(v=>`<option value="${esc(v.name)}" ${v.name===cur?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join(""); };
   let h = header(V.prev||"home") + `<main class="wrap"><h2 style="margin-top:6px">${esc(t("settings"))}</h2>
     <label class="field">${esc(t("lang"))}</label>${seg("ui",[["es","Español"],["en","English"]])}
+    <h3 style="margin-top:26px">${esc(t("partner"))}</h3><p class="hint">${esc(t("partnerHint"))}</p>
+    <label class="field" for="f-pn">${esc(t("partnerName"))}</label><input type="text" id="f-pn" data-set="partnerName" value="${esc(s.partnerName)}" autocomplete="off">
+    <label class="field" for="f-pp">${esc(t("partnerPhone"))}</label><input type="text" id="f-pp" data-set="partnerPhone" inputmode="tel" value="${esc(s.partnerPhone)}" autocomplete="off">
     <label class="field">${esc(t("show"))}</label>${seg("show",[["es","Español"],["en","English"],["both",t("both")]])}
     <label class="field" for="f-scale">${esc(t("size"))}</label><input type="range" id="f-scale" min="0.85" max="1.6" step="0.05" value="${s.scale}" data-set="scale">
     <label class="field">${esc(t("theme"))}</label>${seg("theme",[["dark",t("dark")],["light",t("light")]])}
