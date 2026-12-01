@@ -1070,7 +1070,10 @@ $app.addEventListener("click", e=>{
       if(!V.delArm){ V.delArm=true; render(); }
       else { S.novs=S.novs.filter(x=>x.id!==V.novId); save(); V.delArm=false; go("home",{novId:null}); }
       break;
-    case "set": S.settings[b.dataset.k]=v; save(); render(); break;
+    case "set":
+      S.settings[b.dataset.k]=v;
+      if(b.dataset.k==="ui"){ if(S.settings.show!=="both") S.settings.show=v; S.settings.readLang=v; }
+      save(); render(); break;
     case "toggleRosary": S.settings.rosary=!S.settings.rosary; save(); render(); break;
     case "testVoice": { stopSpeech(); const tok=++SP.token; const lang=S.settings.readLang;
       speakText(lang==="es"?"Dios te salve, María, llena eres de gracia, el Señor es contigo.":"Hail Mary, full of grace, the Lord is with thee.", lang, tok); break; }
