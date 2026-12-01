@@ -147,27 +147,30 @@ details ul{padding-left:20px;margin:6px 0}
 .compact .role{display:none}
 .resp{color:var(--blue)}
 .ln .sec .resp{color:inherit;opacity:.85}
-/* Both languages: one card per part of the prayer, Spanish and English split cleanly */
+/* Both languages: each language in its own card, side by side on wide screens */
 .lang-head{display:none}
-.bilingual .ln{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.pray-inner.wide{max-width:1240px}
+.bilingual .ln{background:transparent;border:0;padding:0;margin:16px 0;box-shadow:none}
+.bilingual .ln.speaking{background:transparent;box-shadow:none}
 .bilingual .ln .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.bilingual .ln .pair>div+div{border-top:1px solid var(--line);padding-top:12px}
+.bilingual .ln .pair>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.bilingual .ln.speaking .pair>div{background:var(--panel2);box-shadow:0 0 0 1px var(--gold) inset}
 .bilingual .ln .txt,.bilingual .ln .sec{font-family:var(--serif);font-size:1.32em;line-height:1.45;font-style:normal;margin:0}
-.bilingual .ln .sec{color:var(--text);opacity:.82}
-.bilingual .ln.t .sec{color:var(--blue);opacity:.9}
-.bilingual .ln.a .sec{color:var(--all)}
-.bilingual .ln.i{background:transparent;border-style:dashed}
-.bilingual .ln.i .txt,.bilingual .ln.i .sec{font-family:var(--sans);font-size:1em;color:var(--muted);font-style:italic;opacity:1}
-.bilingual .ln.r .txt,.bilingual .ln.r .sec{font-size:1.15em;font-style:italic;color:var(--muted);opacity:1}
-.bilingual .lang-tag{display:block;font-family:var(--sans);font-size:.7em;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-.bilingual.compact .ln{padding:8px 14px;margin:6px 0}
+.bilingual .ln .sec{color:var(--text)}
+.bilingual .ln.t .txt,.bilingual .ln.t .sec{color:var(--blue)}
+.bilingual .ln.a .txt,.bilingual .ln.a .sec{color:var(--all)}
+.bilingual .ln.i .pair>div{background:transparent;border-style:dashed}
+.bilingual .ln.i .txt,.bilingual .ln.i .sec{font-family:var(--sans);font-size:1em;color:var(--muted);font-style:italic}
+.bilingual .ln.r .txt,.bilingual .ln.r .sec{font-size:1.15em;font-style:italic;color:var(--muted)}
+.bilingual .lang-tag{display:block;font-family:var(--sans);font-size:.7em;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.bilingual.compact .ln{margin:6px 0}
+.bilingual.compact .ln .pair>div{padding:6px 14px}
 .bilingual.compact .ln .txt,.bilingual.compact .ln .sec{font-size:1.08em}
 @media (min-width:700px){
-  .lang-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0 17px;margin:4px 0 -2px;font-size:.78em;font-weight:700;letter-spacing:.08em;color:var(--muted)}
-  .bilingual .ln .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-  .bilingual .ln .pair>div+div{border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:28px}
+  .lang-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;margin:6px 0 -4px;font-size:.78em;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+  .lang-head span{padding-left:19px}
+  .bilingual .ln .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px}
   .bilingual .lang-tag{display:none}
-  .lang-head span+span{padding-left:28px}
 }
 .lines{font-size:calc(1em * var(--pscale,1))}
 .size-btns{display:flex;gap:6px}
@@ -808,7 +811,7 @@ function renderPray(){
       <div class="ttl"><b>${esc(secTitle)}</b>${esc(t("night"))} ${V.night} ${esc(t("of"))} 9 · ${esc(n.name)} · ${V.idx+1}/${total}</div>
       <div class="size-btns"><button class="icon-btn" data-act="fontDown" aria-label="${esc(t("smaller"))}">A−</button><button class="icon-btn" data-act="fontUp" aria-label="${esc(t("bigger"))}" style="font-size:1.1em">A+</button></div></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="pray-body" id="prayBody"><div class="pray-inner">${inner}</div></div>
+    <div class="pray-body" id="prayBody"><div class="pray-inner ${S.settings.show==="both"?"wide":""}">${inner}</div></div>
     ${st.done?"":`<div class="pray-ctrl">
       <button class="btn nav" data-act="stepPrev" ${V.idx===0?"disabled":""} aria-label="${esc(t("back"))}">${IC.back}${esc(t("back"))}</button>
       <button class="btn play ${playing?"primary":""}" data-act="togglePlay" aria-label="${esc(t("prayApp"))}">${playing?IC.pause:IC.speak}</button>
