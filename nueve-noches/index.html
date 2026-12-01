@@ -147,12 +147,31 @@ details ul{padding-left:20px;margin:6px 0}
 .compact .role{display:none}
 .resp{color:var(--blue)}
 .ln .sec .resp{color:inherit;opacity:.85}
-.both-grid{display:block}
+/* Both languages: one card per part of the prayer, Spanish and English split cleanly */
+.lang-head{display:none}
+.bilingual .ln{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.bilingual .ln .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.bilingual .ln .pair>div+div{border-top:1px solid var(--line);padding-top:12px}
+.bilingual .ln .txt,.bilingual .ln .sec{font-family:var(--serif);font-size:1.32em;line-height:1.45;font-style:normal;margin:0}
+.bilingual .ln .sec{color:var(--text);opacity:.82}
+.bilingual .ln.t .sec{color:var(--blue);opacity:.9}
+.bilingual .ln.a .sec{color:var(--all)}
+.bilingual .ln.i{background:transparent;border-style:dashed}
+.bilingual .ln.i .txt,.bilingual .ln.i .sec{font-family:var(--sans);font-size:1em;color:var(--muted);font-style:italic;opacity:1}
+.bilingual .ln.r .txt,.bilingual .ln.r .sec{font-size:1.15em;font-style:italic;color:var(--muted);opacity:1}
+.bilingual .lang-tag{display:block;font-family:var(--sans);font-size:.7em;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.bilingual.compact .ln{padding:8px 14px;margin:6px 0}
+.bilingual.compact .ln .txt,.bilingual.compact .ln .sec{font-size:1.08em}
 @media (min-width:700px){
-  .bilingual .ln .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .bilingual .ln .sec{font-style:normal;margin-top:0;font-size:1.2em}
-  .bilingual.compact .ln .sec{font-size:1em}
+  .lang-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0 17px;margin:4px 0 -2px;font-size:.78em;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+  .bilingual .ln .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .bilingual .ln .pair>div+div{border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:28px}
+  .bilingual .lang-tag{display:none}
+  .lang-head span+span{padding-left:28px}
 }
+.lines{font-size:calc(1em * var(--pscale,1))}
+.size-btns{display:flex;gap:6px}
+.size-btns .icon-btn{min-width:44px;padding:0 10px;font-weight:700}
 .pray-ctrl{display:flex;gap:10px;align-items:center;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .pray-ctrl .btn{margin:0;min-height:62px}
 .pray-ctrl .nav{flex:1}
@@ -192,7 +211,7 @@ window.onerror=function(msg,src,line){var el=document.getElementById("nojs");if(
 
 /* ---------- Storage ---------- */
 const KEY = "nueveNoches.v1";
-const DEFAULT_SETTINGS = {ui:"es", show:"es", scale:1, theme:"dark", readLang:"es", readMode:"leader", rosary:true, partnerName:"", partnerPhone:"", rate:0.9, voiceEs:"", voiceEn:""};
+const DEFAULT_SETTINGS = {ui:"es", show:"es", scale:1, theme:"dark", readLang:"es", readMode:"leader", rosary:true, pscale:1, partnerName:"", partnerPhone:"", rate:0.9, voiceEs:"", voiceEn:""};
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
@@ -239,6 +258,7 @@ const UI = {
   wake:"La pantalla se quedará encendida mientras rezan.",
   minutes:"Duración aproximada", min:"min",
   learnTitle:"Qué es un novenario", howToUse:"Cómo usar esta app",
+  smaller:"Letra más chica", bigger:"Letra más grande",
   partner:"Funeraria", partnerHint:"Para mostrar la app con el nombre de una funeraria. Se guarda solo en este aparato.", partnerName:"Nombre de la funeraria", partnerPhone:"Teléfono", offeredBy:"Ofrecido por",
   rosaryShow:"Mostrar el rosario en pantalla", rosaryShowD:"La cuenta en la que van se ilumina con cada oración.",
  },
@@ -274,6 +294,7 @@ const UI = {
   wake:"The screen will stay on while you pray.",
   minutes:"About how long", min:"min",
   learnTitle:"What a novenario is", howToUse:"How to use this app",
+  smaller:"Smaller text", bigger:"Bigger text",
   partner:"Funeral home", partnerHint:"Shows the app with a funeral home’s name. Saved only on this device.", partnerName:"Funeral home name", partnerPhone:"Phone", offeredBy:"Offered by",
   rosaryShow:"Show the rosary on screen", rosaryShowD:"The bead you are on lights up with each prayer.",
  }
@@ -541,7 +562,7 @@ function estMinutes(nov){
 const V = {view:"home", novId:null, night:1, steps:[], idx:0, setupStep:0, draft:null, auto:false, delArm:false, editing:false};
 const $app = document.getElementById("app");
 function nov(){ return S.novs.find(x=>x.id===V.novId); }
-function applyTheme(){ document.body.classList.toggle("light", S.settings.theme==="light"); document.documentElement.style.setProperty("--scale", S.settings.scale); document.documentElement.lang = L(); }
+function applyTheme(){ document.body.classList.toggle("light", S.settings.theme==="light"); document.documentElement.style.setProperty("--scale", S.settings.scale); document.documentElement.style.setProperty("--pscale", S.settings.pscale||1); document.documentElement.lang = L(); }
 
 function go(view, opts){ if(V.view==="pray" && view!=="pray"){ stopSpeech(); releaseWake(); } Object.assign(V, {view}, opts||{}); render(); window.scrollTo(0,0); }
 
@@ -744,15 +765,16 @@ function rosarySVG(cur){
 }
 
 /* ---------- Pray ---------- */
+const LANGNAME={es:"ESPAÑOL",en:"ENGLISH"};
 function lineHTML(l, n, i){
   const lang=L(), show=S.settings.show;
   const prim = show==="both" ? lang : show;
   const sec = show==="both" ? (lang==="es"?"en":"es") : null;
   const txt = x => esc(fill(l[x], n)) + (l.resp ? ` <span class="resp">${esc(l.resp[x])}</span>` : "");
   const roleLbl = {g:t("legendG"),t:t("legendT"),a:t("legendA")}[l.r];
-  let body = `<div class="txt">${txt(prim)}</div>` + (sec?`<div class="sec">${txt(sec)}</div>`:"");
-  if(sec) body = `<div class="pair"><div class="txt">${txt(prim)}</div><div class="sec">${txt(sec)}</div></div>`;
-  return `<div class="ln ${l.r}" data-ln="${i}">${roleLbl?`<span class="role ${l.r}">${esc(roleLbl)}</span>`:""}${body}</div>`;
+  const roleIn = x => { const k={g:"legendG",t:"legendT",a:"legendA"}[l.r]; return k ? `<span class="role ${l.r}">${esc(UI[x][k])}</span>` : ""; };
+  if(sec) return `<div class="ln ${l.r}" data-ln="${i}"><div class="pair"><div><span class="lang-tag">${LANGNAME[prim]}</span>${roleIn(prim)}<div class="txt">${txt(prim)}</div></div><div><span class="lang-tag">${LANGNAME[sec]}</span>${roleIn(sec)}<div class="sec">${txt(sec)}</div></div></div></div>`;
+  return `<div class="ln ${l.r}" data-ln="${i}">${roleLbl?`<span class="role ${l.r}">${esc(roleLbl)}</span>`:""}<div class="txt">${txt(prim)}</div></div>`;
 }
 function renderPray(){
   const n=nov(); const st=V.steps[V.idx]; const lang=L();
@@ -772,17 +794,19 @@ function renderPray(){
     const lines = st.lines.map((l,i)=>{
       if(l.r==="r"){
         const show=S.settings.show, prim=show==="both"?lang:show, sec=show==="both"?(lang==="es"?"en":"es"):null;
-        return `<div class="ln r" data-ln="${i}"><div class="refline">${esc(st.ref[prim])}</div><div class="txt">${esc(l[prim])}</div>${sec?`<div class="sec">${esc(l[sec])}</div>`:""}</div>`;
+        if(sec) return `<div class="ln r" data-ln="${i}"><div class="pair"><div><span class="lang-tag">${LANGNAME[prim]}</span><div class="refline">${esc(st.ref[prim])}</div><div class="txt">${esc(l[prim])}</div></div><div><span class="lang-tag">${LANGNAME[sec]}</span><div class="refline">${esc(st.ref[sec])}</div><div class="sec">${esc(l[sec])}</div></div></div></div>`;
+        return `<div class="ln r" data-ln="${i}"><div class="refline">${esc(st.ref[prim])}</div><div class="txt">${esc(l[prim])}</div></div>`;
       }
       return lineHTML(l,n,i);
     }).join("");
-    inner += `<div class="${S.settings.show==="both"?"bilingual":""} ${st.compact?"compact":""}">${lines}</div>`;
+    const both=S.settings.show==="both", p1=lang, p2=lang==="es"?"en":"es";
+    inner += `<div class="lines ${both?"bilingual":""} ${st.compact?"compact":""}">${both?`<div class="lang-head"><span>${LANGNAME[p1]}</span><span>${LANGNAME[p2]}</span></div>`:""}${lines}</div>`;
   }
   const playing = V.auto;
   $app.innerHTML = `<div class="pray">
     <div class="pray-top"><button class="icon-btn" data-act="exitPray" aria-label="${esc(t("close"))}">${IC.x}</button>
-      <div class="ttl"><b>${esc(secTitle)}</b>${esc(t("night"))} ${V.night} ${esc(t("of"))} 9 · ${esc(n.name)}</div>
-      <span class="small muted" style="min-width:44px;text-align:right">${V.idx+1}/${total}</span></div>
+      <div class="ttl"><b>${esc(secTitle)}</b>${esc(t("night"))} ${V.night} ${esc(t("of"))} 9 · ${esc(n.name)} · ${V.idx+1}/${total}</div>
+      <div class="size-btns"><button class="icon-btn" data-act="fontDown" aria-label="${esc(t("smaller"))}">A−</button><button class="icon-btn" data-act="fontUp" aria-label="${esc(t("bigger"))}" style="font-size:1.1em">A+</button></div></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="pray-body" id="prayBody"><div class="pray-inner">${inner}</div></div>
     ${st.done?"":`<div class="pray-ctrl">
@@ -1006,7 +1030,7 @@ function renderSettings(){
     <label class="field" for="f-pn">${esc(t("partnerName"))}</label><input type="text" id="f-pn" data-set="partnerName" value="${esc(s.partnerName)}" autocomplete="off">
     <label class="field" for="f-pp">${esc(t("partnerPhone"))}</label><input type="text" id="f-pp" data-set="partnerPhone" inputmode="tel" value="${esc(s.partnerPhone)}" autocomplete="off">
     <label class="field">${esc(t("show"))}</label>${seg("show",[["es","Español"],["en","English"],["both",t("both")]])}
-    <label class="field" for="f-scale">${esc(t("size"))}</label><input type="range" id="f-scale" min="0.85" max="1.6" step="0.05" value="${s.scale}" data-set="scale">
+    <label class="field" for="f-scale">${esc(t("size"))}</label><input type="range" id="f-scale" min="0.85" max="1.8" step="0.05" value="${s.scale}" data-set="scale">
     <label class="field">${esc(t("theme"))}</label>${seg("theme",[["dark",t("dark")],["light",t("light")]])}
     <button class="toggle ${s.rosary?"on":""}" data-act="toggleRosary" style="margin-top:18px"><span class="sw"></span><div><b>${esc(t("rosaryShow"))}</b><span>${esc(t("rosaryShowD"))}</span></div></button>
     <h3 style="margin-top:26px">${esc(t("voice"))}</h3>
@@ -1061,6 +1085,10 @@ $app.addEventListener("click", e=>{
     case "stepNext": stepGo(1,true); break;
     case "stepPrev": stepGo(-1,true); break;
     case "togglePlay": togglePlay(); break;
+    case "fontUp": case "fontDown": {
+      const d = a==="fontUp" ? 0.1 : -0.1;
+      S.settings.pscale = Math.round(Math.min(1.8, Math.max(0.8, (Number(S.settings.pscale)||1) + d))*100)/100;
+      save(); applyTheme(); const top=(document.getElementById("prayBody")||{}).scrollTop||0; renderPray(); const pb=document.getElementById("prayBody"); if(pb) pb.scrollTop=top; break; }
     case "share": share(nov()); break;
     case "calAll": calAll(nov()); break;
     case "calCabo": calCabo(nov()); break;
