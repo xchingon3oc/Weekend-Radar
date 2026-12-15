@@ -2092,9 +2092,11 @@ const VerseLookup = (() => {
   const cache = {};
   async function bible(lang) {
     if (cache[lang]) return cache[lang];
+    if (typeof DecompressionStream === 'undefined') throw new Error('no-bible');
     const node = document.getElementById('bible-' + lang);
-    if (!node || typeof DecompressionStream === 'undefined') throw new Error('no-bible');
-    const b64 = node.textContent.trim(), bin = atob(b64), bytes = new Uint8Array(bin.length);
+    let b64 = node ? node.textContent.trim() : '';
+    if (!b64) { const res = await fetch('bible-' + lang + '.txt'); if (!res.ok) throw new Error('no-bible'); b64 = (await res.text()).trim(); }   // a build that keeps the Bible in its own file
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     cache[lang] = JSON.parse(await new Response(stream).text());
