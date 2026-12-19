@@ -5,12 +5,12 @@
     "price": 89,
     "originalPrice": 156,
     "airline": "Spirit",
-    "departureDate": "2026-12-18",
-    "returnDate": "2026-12-20",
+    "departureDate": "2026-12-25",
+    "returnDate": "2026-12-27",
     "savings": 67,
     "savingsPercent": 43,
     "isHot": true,
-    "foundAt": "2026-12-16T16:43:32.469711",
+    "foundAt": "2026-12-19T11:28:05.670979",
     "bookingUrl": "https://www.kayak.com/flights/LAX-LAS"
   },
   {
@@ -19,12 +19,12 @@
     "price": 124,
     "originalPrice": 198,
     "airline": "United",
-    "departureDate": "2026-12-18",
-    "returnDate": "2026-12-20",
+    "departureDate": "2026-12-25",
+    "returnDate": "2026-12-27",
     "savings": 74,
     "savingsPercent": 37,
     "isHot": true,
-    "foundAt": "2026-12-16T16:43:32.469719",
+    "foundAt": "2026-12-19T11:28:05.670983",
     "bookingUrl": "https://www.kayak.com/flights/ONT-SFO"
   },
   {
@@ -33,12 +33,12 @@
     "price": 67,
     "originalPrice": 134,
     "airline": "American",
-    "departureDate": "2026-12-18",
-    "returnDate": "2026-12-20",
+    "departureDate": "2026-12-25",
+    "returnDate": "2026-12-27",
     "savings": 67,
     "savingsPercent": 50,
     "isHot": true,
-    "foundAt": "2026-12-16T16:43:32.469724",
+    "foundAt": "2026-12-19T11:28:05.670986",
     "bookingUrl": "https://www.kayak.com/flights/SNA-PHX"
   }
 ]
