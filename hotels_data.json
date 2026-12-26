@@ -7,12 +7,12 @@
     "starRating": 5,
     "userRating": 4.7,
     "reviewCount": 12500,
-    "checkIn": "2026-12-25",
-    "checkOut": "2026-12-27",
+    "checkIn": "2027-01-01",
+    "checkOut": "2027-01-03",
     "savings": 130,
     "savingsPercent": 45,
     "bookingUrl": "https://www.booking.com/hotel/us/the-venetian-resort.html",
-    "foundAt": "2026-12-23T13:08:45.518471"
+    "foundAt": "2026-12-26T12:23:43.354459"
   },
   {
     "name": "Hilton San Francisco Union Square",
@@ -22,11 +22,11 @@
     "starRating": 4,
     "userRating": 4.3,
     "reviewCount": 8900,
-    "checkIn": "2026-12-25",
-    "checkOut": "2026-12-27",
+    "checkIn": "2027-01-01",
+    "checkOut": "2027-01-03",
     "savings": 123,
     "savingsPercent": 39,
     "bookingUrl": "https://www.booking.com/hotel/us/hilton-san-francisco.html",
-    "foundAt": "2026-12-23T13:08:45.518475"
+    "foundAt": "2026-12-26T12:23:43.354463"
   }
 ]
